@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — 2026-12-10
+### Changed
+- The **Review** tab moved into the Analysis sidebar, next to Moves / Info / Openings. The review panel opens under that row.
+
 ## [1.3.0] — 2026-12-10 — First public release
 ### Added
 - Fair-play guard: games that are still in progress are never analyzed.

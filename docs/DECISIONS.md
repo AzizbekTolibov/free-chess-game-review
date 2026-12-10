@@ -55,3 +55,8 @@ Rejected: Hiding the UI during games only (the guard on the data path is what ma
 Decision: License GPL-3.0; repo name `free-chess-game-review` (no trademark in the repo name; "for Chess.com" only in descriptive text + disclaimer); support via GitHub Issues instead of personal email; README screenshots use the public-domain Opera Game (1858) instead of real users' games.
 Why: Stockfish is GPL-3.0 so the bundle must be too; avoids trademark confusion; avoids spam and exposing private data; real games would expose other players' usernames.
 Rejected: MIT (incompatible with bundled GPL Stockfish); personal email in README.
+
+## 2026-12-10 — Review tab lives in the Moves / Info / Openings row
+Decision: Insert our tab into `.underlined-tabs-component` (inside Analysis) instead of the top tab bar; panel docks under that row; switching to New Game / Games / Players closes the review.
+Why: User request — review belongs with the analysis views, not as a top-level section.
+Rejected: Keeping it in the top bar.

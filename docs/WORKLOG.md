@@ -28,3 +28,7 @@ Open: check labels on a few more games.
 Done: Fair-play guard (finished games only); scrubbed personal data; GPL-3.0; README/PRIVACY/CHANGELOG/CONTRIBUTING/SECURITY/issue forms/llms.txt; screenshots with the public-domain Opera Game; public repo AzizbekTolibov/free-chess-game-review with 20 topics; release v1.3.0 with install zip (rebuilt via git archive for cross-platform paths).
 Team: Boss only.
 Open: Chrome Web Store listing.
+
+## 2026-12-10 — Review tab moved into Analysis
+Done: Review tab now next to Moves / Info / Openings; v1.4.0 release.
+Open: confirm after reloading the extension.

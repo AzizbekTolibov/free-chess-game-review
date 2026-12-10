@@ -44,12 +44,10 @@
 #fgr-launch-inline:active { transform: translateY(2px); box-shadow: 0 2px 0 #45753c; }
 #fgr-launch-inline .fgr-star { font-size: 18px; }
 
-/* "Review" tab: while our panel is shown, chess.com's own active tab looks inactive
-   (values measured from chess.com's inactive tabs) and ours uses their active style. */
-.tabs-component.fgr-on > .tabs-tab.tabs-active:not(#fgr-tab) { background-color: rgba(0, 0, 0, 0.14) !important; }
-.tabs-component.fgr-on > .tabs-tab.tabs-active:not(#fgr-tab) .tabs-icon { color: rgba(255, 255, 255, 0.5) !important; }
-.tabs-component.fgr-on > .tabs-tab.tabs-active:not(#fgr-tab) .tabs-label { color: rgba(255, 255, 255, 0.72) !important; }
-#fgr-tab .tabs-icon svg { width: 24px; height: 24px; }
+/* "Review" tab (next to Moves / Info / Openings): while our panel is shown, chess.com's own
+   active tab looks inactive (values measured from chess.com) and ours uses their active style. */
+.underlined-tabs-component.fgr-on > .underlined-tabs-active:not(#fgr-tab) .underlined-tabs-border { display: none !important; }
+.underlined-tabs-component.fgr-on > .underlined-tabs-active:not(#fgr-tab) .underlined-tabs-label { color: rgba(255, 255, 255, 0.72) !important; }
 
 /* Fallback: right-docked full-height drawer */
 #fgr-drawer {

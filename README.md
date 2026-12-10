@@ -32,7 +32,7 @@ chess.com game page and reviews the whole game right there. It's unlimited, priv
 
 | | |
 |---|---|
-| ♟️ **Lives inside chess.com** | A **Review** tab next to Analysis / New Game / Games / Players, plus a **★ Free Review** button under the Game Review button. |
+| ♟️ **Lives inside chess.com** | A **Review** tab inside Analysis, next to Moves / Info / Openings, plus a **★ Free Review** button under the Game Review button. |
 | 🎯 **Accuracy score** | Accuracy for both players, based on how much winning chance each move gave away. |
 | 🏷️ **Move classifications** | Brilliant `!!`, Great `!`, Best, Excellent, Good, Book, Inaccuracy `?!`, Mistake `?`, Miss, Blunder `??`, Forced. Click any count to jump to those moves. |
 | 🔁 **Synced with chess.com's board** | Stepping through the review moves chess.com's own board and shows the move icon and a best-move arrow on it. Clicking moves on chess.com's board moves the review too. |
@@ -61,12 +61,12 @@ Then load the `chess-review-ext` folder with **Load unpacked** as above.
 ## How to use
 
 1. Finish a game on chess.com, or open any finished game from your archive (`chess.com/game/live/…` or `/game/daily/…`).
-2. Click the **Review** tab (star icon) in the right sidebar, or the green **★ Free Review** button.
+2. Click the **Review** tab (next to Moves / Info / Openings, in the Analysis sidebar), or the green **★ Free Review** button.
 3. Wait a few seconds for the analysis. Then:
    - click a number in the summary (e.g. the **1** next to *Great*) to jump to that move,
    - use **← / →**, the move list, the graph, or **Next mistake**,
    - watch chess.com's board follow along with move icons and best-move arrows.
-4. Click any chess.com tab (e.g. **Analysis**) to go back.
+4. Click **Moves**, **Info** or **Openings** to go back.
 
 > **Fair play:** the extension refuses to analyze games that are still being played. It only works on finished games.
 

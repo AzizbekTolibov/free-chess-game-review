@@ -14,13 +14,13 @@ reviewed position and shows chess.com's native classification icon and a best-mo
 ## Status
 v1.3.0, public at https://github.com/AzizbekTolibov/free-chess-game-review (release v1.3.0), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~15 s at
 depth 16), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
-counts, chess.com-style UI, a "Review" tab in chess.com's sidebar tab bar and a "★ Free Review" button under
+counts, chess.com-style UI, a "Review" tab next to Moves / Info / Openings (inside Analysis) and a "★ Free Review" button under
 chess.com's Game Review button. Refuses games that are still in progress (fair play).
 
 ## How to run / use
 1. Chrome → `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → pick the `chess-review-ext` folder.
 2. Open a finished game on chess.com (e.g. `https://www.chess.com/game/live/<id>`), click the **Review** tab
-   (star icon, right of Players) or the **★ Free Review** button. Click any chess.com tab to switch back.
+   (in the Analysis sidebar, right of Moves / Info / Openings) or the **★ Free Review** button. Click Moves / Info / Openings to switch back.
 3. After editing code: click the reload icon on the extension in `chrome://extensions`, then refresh the chess.com tab.
 4. Testing the panel without Chrome: from the project root run `node tools/serve.js` (port 8765, or set `PORT`).
    Then open
@@ -72,7 +72,7 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 - Classifications approximate chess.com's; Brilliant/Great use simple heuristics.
 - Debug: `window.__fgrState()` in the panel console returns evals + classifications for checking labels.
 - Board sync depends on chess.com's undocumented board API; a chess.com update can break it (panel still works).
-- Docking uses `.board-layout-sidebar`; the Review tab clones a `.tabs-component .tabs-tab`; the inline button looks for a link/button with "Game Review" text. If chess.com renames these, it falls back to the right-hand drawer and floating button.
+- Docking uses `.board-layout-sidebar`; the Review tab clones a `.underlined-tabs-component .underlined-tabs-tab` (the Moves / Info / Openings row) and the panel docks under that row; the inline button looks for a link/button with "Game Review" text. If chess.com renames these, it falls back to the right-hand drawer and floating button.
 - Standalone page: no way to load a second PGN without reloading the page.
 - The coach bubble's height changes with text length, so the content below shifts slightly between moves.
 

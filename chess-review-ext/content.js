@@ -62,26 +62,25 @@
     updateLaunch();
   }
 
-  // ---- "Review" tab in chess.com's sidebar tab bar (Analysis / New Game / Games / Players) ----
-  const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M12 2.2l2.95 6.1 6.7.9-4.9 4.65 1.2 6.65L12 17.3l-5.95 3.2 1.2-6.65L2.35 9.2l6.7-.9z"/></svg>';
+  // ---- "Review" tab inside chess.com's Analysis tab, next to Moves / Info / Openings ----
   let tab = null;
 
-  const tabBar = () => document.querySelector(".board-layout-sidebar .tabs-component");
+  const tabBar = () => document.querySelector(".board-layout-sidebar .underlined-tabs-component");
 
   function makeTab(bar) {
     // Copy an inactive chess.com tab so ours gets their exact styling. A clone carries
     // no React handlers, so chess.com ignores clicks on it.
-    const model = bar.querySelector(".tabs-tab:not(.tabs-active)") || bar.querySelector(".tabs-tab");
+    const model = bar.querySelector(".underlined-tabs-tab:not(.underlined-tabs-active)") || bar.querySelector(".underlined-tabs-tab");
     if (!model) return null;
     const t = model.cloneNode(true);
     t.id = "fgr-tab";
+    t.type = "button";
     t.dataset.tab = "fgrReview";
-    t.classList.remove("tabs-active");
-    t.querySelectorAll(".tabs-close").forEach((b) => b.remove());
-    const icon = t.querySelector(".tabs-icon");
-    if (icon) icon.innerHTML = STAR_SVG;
-    const label = t.querySelector(".tabs-label");
+    t.classList.remove("underlined-tabs-active");
+    t.querySelectorAll(".underlined-tabs-border").forEach((b) => b.remove());
+    const label = t.querySelector(".underlined-tabs-label");
     if (label) label.textContent = "Review";
+    else t.textContent = "Review";
     t.title = "Free Game Review (Stockfish, runs on your computer)";
     t.addEventListener("click", (e) => {
       e.preventDefault();
@@ -93,26 +92,39 @@
 
   function ensureTab() {
     const bar = tabBar();
+    const open = drawer && drawer.classList.contains("fgr-open");
     if (!currentGame || !bar) {
+      // The row disappeared (e.g. user switched to New Game / Games / Players): leave the review.
       if (tab && tab.isConnected) tab.remove();
+      if (open && tab) closeDrawer();
       return;
     }
     if (!tab || !bar.contains(tab)) {
       tab = makeTab(bar);
       if (tab) bar.appendChild(tab);
     }
-    setTabActive(drawer && drawer.classList.contains("fgr-open"));
+    setTabActive(open);
   }
 
   function setTabActive(on) {
     const bar = tabBar();
     if (bar) bar.classList.toggle("fgr-on", !!on);
-    if (tab) tab.classList.toggle("tabs-active", !!on);
+    if (!tab) return;
+    tab.classList.toggle("underlined-tabs-active", !!on);
+    let border = tab.querySelector(".underlined-tabs-border");
+    if (on && !border) {
+      border = document.createElement("div");
+      border.className = "underlined-tabs-border"; // chess.com's own underline style
+      tab.appendChild(border);
+    } else if (!on && border) {
+      border.remove();
+    }
   }
 
-  // Clicking any chess.com tab while our review is shown switches back to it.
+  // Clicking any chess.com tab (Moves / Info / Openings, or the top tabs) while our review
+  // is shown switches back to it.
   document.addEventListener("click", (e) => {
-    const t = e.target.closest && e.target.closest(".tabs-component .tabs-tab");
+    const t = e.target.closest && e.target.closest(".underlined-tabs-component .underlined-tabs-tab, .tabs-component .tabs-tab");
     if (t && t.id !== "fgr-tab" && drawer && drawer.classList.contains("fgr-open")) closeDrawer();
   }, true);
 
