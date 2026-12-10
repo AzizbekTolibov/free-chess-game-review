@@ -12,7 +12,7 @@ panel on the chess.com game page. chess.com's own board is synced with the panel
 reviewed position and shows chess.com's native classification icon and a best-move arrow.
 
 ## Status
-v1.7.1, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.7.1), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
+v1.7.2, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.7.2), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
 depth 14), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
 counts, chess.com-style UI, a "Review" tab next to Moves / Info / Openings (inside Analysis) and a "★ Free Review" button under
 chess.com's Game Review button. Refuses games that are still in progress (fair play).

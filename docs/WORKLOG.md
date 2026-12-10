@@ -48,3 +48,6 @@ Open: none.
 ## 2026-12-10 — Tab effect: yellow, active motion, underline fix
 Done: gold palette; active state speeds flow 2.4x and adds sparkles (uniform m); fixed underline (our CSS had overridden its absolute position); v1.7.1.
 Open: none.
+
+## 2026-12-10 — Review label = Moves style
+Done: removed label shimmer; label inherits chess.com tab text style; fallback glow yellow; v1.7.2.

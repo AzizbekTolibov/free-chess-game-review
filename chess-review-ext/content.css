@@ -81,22 +81,13 @@
 
 #fgr-drawer iframe { width: 100%; height: 100%; border: 0; display: block; color-scheme: dark; background: #262522; }
 
-/* Review tab: animated shader behind the label + shimmering text. */
+/* Review tab: animated shader behind the label. The label keeps chess.com's own text style (same as Moves). */
 #fgr-tab.fgr-fx-host { position: relative; overflow: hidden; isolation: isolate; }
 #fgr-tab .fgr-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 #fgr-tab .fgr-fx.fgr-fx-fallback {
-  background: radial-gradient(60% 90% at 50% 100%, rgba(129, 182, 76, 0.28), transparent 70%);
+  background: radial-gradient(60% 90% at 50% 100%, rgba(250, 194, 46, 0.28), transparent 70%);
 }
 #fgr-tab .underlined-tabs-label { position: relative; z-index: 1; }
 /* Keep chess.com's own underline styling (absolute, 3px at the bottom); just lift it above the shader. */
 #fgr-tab .underlined-tabs-border { z-index: 2; }
-#fgr-tab .underlined-tabs-label {
-  background: linear-gradient(100deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.78) 38%, #ffffff 46%, #ffe08a 50%, #ffffff 54%, rgba(255,255,255,0.78) 62%, rgba(255,255,255,0.78) 100%);
-  background-size: 300% 100%;
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent !important;
-  animation: fgr-shimmer 4.5s ease-in-out infinite;
-}
-#fgr-tab.underlined-tabs-active .underlined-tabs-label { animation-duration: 7s; }
-@keyframes fgr-shimmer { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
-@media (prefers-reduced-motion: reduce) { #fgr-tab .underlined-tabs-label { animation: none; } }
+

@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.7.2] — 2026-12-10
+### Changed
+- The Review tab label uses the same text style as Moves / Info / Openings (shimmer removed); the shader stays behind it.
+
 ## [1.7.1] — 2026-12-10
 ### Changed
 - Review tab effect is now **yellow/gold** (was green).
