@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] — 2026-12-11
+### Added
+- **Owl coach**: a friendly owl next to the coach bubble reacts to each move (happy on Best, sparkly on Brilliant/Great, puzzled on Inaccuracy, worried on Mistake/Miss, shocked on Blunder, thinking while analysing). When the review is ready it greets you with a summary: result, your accuracy, your highlight and your turning point. Stays still if your system asks for reduced motion.
+### Changed
+- **About 3× faster analysis**: several single-threaded Stockfish 19 copies (up to 6, one CPU core left free) analyse different positions at the same time. A 56-move game went from 14.4 s to 4.7 s on a 12-core PC.
+
 ## [1.8.0] — 2026-12-10
 ### Added
 - **Eval bar** next to chess.com's board, in the same spot and style as chess.com's own: white/black fill by winning chances, the score on the better side (e.g. 0.7, M3, 1-0), smooth animation as you step through the review, follows board flips. Steps aside if chess.com shows its own bar there.

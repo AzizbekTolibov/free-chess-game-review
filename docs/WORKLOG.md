@@ -60,3 +60,6 @@ Done: eval bar in chess.com eval slot (flip-aware, animates, yields to chess.com
 
 ## 2026-12-10 — README refresh + SEO
 Done: hero screenshot of the extension on chess.com (anonymised), landing page docs/index.html, social card, sitemap, Pages enabled, repo description/homepage updated.
+
+## 2026-12-11 — Speed + owl coach
+Done: parallel engine pool (3x faster), owl mascot with 7 moods and summary greeting; v1.9.0.

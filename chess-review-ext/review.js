@@ -136,7 +136,7 @@ class Engine {
     this.send("uci");
     await this.waitFor((l) => l === "uciok");
     this.send("setoption name MultiPV value 2");
-    this.send("setoption name Hash value 32");
+    this.send("setoption name Hash value 16");
     this.send("isready");
     await this.waitFor((l) => l === "readyok");
   }
@@ -172,7 +172,14 @@ class Engine {
     this.send("stop");
   }
 }
-let engine = null;
+// A pool of single-threaded engines: each one analyses a different position at
+// the same time, so a review uses several CPU cores (one is left free for the page).
+const POOL_SIZE = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
+let engines = [];
+function enginePool() {
+  while (engines.length < POOL_SIZE) engines.push(new Engine());
+  return engines;
+}
 
 // ---------- evaluation math ----------
 function scoreToCp(type, val) {
@@ -190,7 +197,7 @@ function moveAccuracy(loss) {
   return Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * loss) - 3.1669));
 }
 
-async function evaluatePosition(fen, depth) {
+async function evaluatePosition(engine, fen, depth) {
   const ch = new Chess(fen);
   const sign = ch.turn() === "w" ? 1 : -1;
   if (ch.isCheckmate()) return { cp: -sign * 100000, mate: 0, best: null, second: null, pv: [] };
@@ -286,20 +293,26 @@ async function analyse() {
   if (cached && cached.length === fens.length) {
     S.evals = cached;
   } else {
-    if (!engine) engine = new Engine();
+    const pool = enginePool();
     showProgress(0, fens.length);
-    await engine.newGame();
-    for (let k = 0; k < fens.length; k++) {
-      if (run !== S.runId) return;
-      S.evals[k] = await evaluatePosition(fens[k], S.depth);
-      showProgress(k + 1, fens.length);
-      if (k % 4 === 0) renderGraph();
-    }
+    await Promise.all(pool.map((e) => e.newGame()));
+    let next = 0, done = 0;
+    const worker = async (eng) => {
+      while (run === S.runId && next < fens.length) {
+        const k = next++;
+        S.evals[k] = await evaluatePosition(eng, fens[k], S.depth);
+        if (run !== S.runId) return;
+        showProgress(++done, fens.length);
+        if (done % 4 === 0) renderGraph();
+      }
+    };
+    await Promise.all(pool.map(worker));
     if (run !== S.runId) return;
     cacheSet(cacheKey(), S.evals);
   }
   hideProgress();
   for (let i = 0; i < g.moves.length; i++) S.cls[i] = classifyMove(i);
+  S.greet = true; // the owl greets with a summary until the user moves
   renderAll();
 }
 
@@ -480,9 +493,72 @@ function renderBoard() {
   }
 }
 
+// ---------- owl coach ----------
+const MOOD = {
+  brilliant: "wow", great: "wow", best: "happy", excellent: "happy", good: "idle", book: "idle", forced: "idle",
+  inaccuracy: "hmm", mistake: "worried", miss: "worried", blunder: "shocked",
+};
+function setOwl(mood) {
+  const owl = $("#owl");
+  if (!owl || owl.dataset.mood === mood) return;
+  owl.dataset.mood = mood;
+  owl.classList.remove("bob");
+  void owl.offsetWidth; // restart the hop animation
+  owl.classList.add("bob");
+}
+
+function moveLabel(i) {
+  const mv = S.game.moves[i];
+  const n = mv.before.split(" ")[5] || "";
+  return `${n}${mv.color === "w" ? "." : "..."} ${mv.san}`;
+}
+
+// The owl's greeting once the review is ready: result, accuracy, best moment, biggest error.
+function coachSummary() {
+  const g = S.game, h = g.headers;
+  const acc = { w: [], b: [] };
+  S.cls.forEach((c, i) => { if (c && c.k !== "book" && c.k !== "forced") acc[g.moves[i].color].push(c.acc); });
+  const avg = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : "–");
+  const fromSite = !String(g.id).startsWith("pgn-");
+  const me = g.orientation;
+  const won = (h.Result === "1-0" && me === "w") || (h.Result === "0-1" && me === "b");
+  const lost = (h.Result === "1-0" && me === "b") || (h.Result === "0-1" && me === "w");
+  let title, mood, parts = [];
+  if (fromSite) {
+    if (won) { title = "You won! Nice game."; mood = "wow"; }
+    else if (lost) { title = "Tough one, but there's a lot to learn here."; mood = "idle"; }
+    else if (h.Result === "1/2-1/2") { title = "A hard-fought draw."; mood = "happy"; }
+    else { title = "Your game is reviewed."; mood = "happy"; }
+    parts.push(`Your accuracy: <b>${avg(acc[me])}</b> (opponent ${avg(acc[me === "w" ? "b" : "w"])}).`);
+  } else {
+    title = "Game reviewed!"; mood = "happy";
+    parts.push(`Accuracy: White <b>${avg(acc.w)}</b>, Black <b>${avg(acc.b)}</b>.`);
+  }
+  const mine = (i) => !fromSite || g.moves[i].color === me;
+  const rank = ["brilliant", "great"];
+  let best = -1, worst = -1;
+  S.cls.forEach((c, i) => {
+    if (!c || !mine(i)) return;
+    if (rank.includes(c.k) && (best < 0 || rank.indexOf(c.k) < rank.indexOf(S.cls[best].k))) best = i;
+    if (BAD.has(c.k) && (worst < 0 || c.loss > S.cls[worst].loss)) worst = i;
+  });
+  if (best >= 0) parts.push(`Highlight: <b>${esc(moveLabel(best))}</b> ${CLS[S.cls[best].k].phrase}.`);
+  if (worst >= 0) parts.push(`Turning point: <b>${esc(moveLabel(worst))}</b> ${CLS[S.cls[worst].k].phrase}. Press <b>Next mistake</b> to see it.`);
+  else if (fromSite) parts.push("No mistakes at all. Impressive!");
+  return { title, mood, sub: parts.join(" ") };
+}
+
 function renderExplain() {
   const k = S.cur, box = $("#explain");
   const chip = (e) => (e ? `<span class="eval ${e.cp >= 0 ? "w" : "b"}">${fmtEval(e)}</span>` : "");
+  const ready = S.cls.length === S.game.moves.length && S.game.moves.length > 0;
+  if (ready && (k === 0 || S.greet)) {
+    const sm = coachSummary();
+    setOwl(sm.mood);
+    box.innerHTML = `<div class="etext"><div class="etitle">${esc(sm.title)}</div><div class="esub">${sm.sub}</div></div>`;
+    return;
+  }
+  if (!ready && !S.cls[k - 1]) setOwl("think");
   if (k === 0) {
     box.innerHTML = `<div class="etext"><div class="etitle">Starting position</div><div class="esub">Use the arrows or click a move to step through the game.</div></div>${chip(S.evals[0])}`;
     return;
@@ -492,6 +568,7 @@ function renderExplain() {
     box.innerHTML = `<div class="etext"><div class="etitle">${esc(mv.san)}</div><div class="esub">Analyzing…</div></div>`;
     return;
   }
+  setOwl(MOOD[cls.k] || "idle");
   let sub = "";
   try {
     sub = explainMove({ mv, k: cls.k, before, after, ply: k - 1, prev: k > 1 ? S.game.moves[k - 2] : null });
@@ -551,6 +628,7 @@ function renderAll() {
 function go(k) {
   if (!S.game) return;
   S.cur = Math.max(0, Math.min(S.game.moves.length, k));
+  S.greet = false;
   renderPosition();
 }
 
@@ -594,7 +672,7 @@ $("#depth").addEventListener("change", async (e) => {
   S.depth = +e.target.value;
   try { await chrome.storage.local.set({ fgrDepth19: S.depth }); } catch { /* ignore */ }
   if (S.game) {
-    if (engine) await engine.stop();
+    await Promise.all(engines.map((e) => e.stop()));
     analyse().catch((err) => showError("Analysis failed: " + err.message));
   }
 });

@@ -91,3 +91,12 @@ Rejected: Absolutely-positioned overlay next to the board (breaks on resize/layo
 Decision: Serve a single static landing page from `/docs` (GitHub Pages) with a search-focused title, meta description, Open Graph card, JSON-LD (SoftwareApplication + FAQPage) and a sitemap; README screenshots use anonymised "You / Opponent" names.
 Why: GitHub repo pages rank poorly for phrases like "free chess.com game review"; a fast page with structured data and FAQ answers is what Google (and AI search) index well.
 Rejected: Separate gh-pages branch (more to maintain); a custom domain (costs money; can be added later).
+
+## 2026-12-11 — Parallel engine pool
+Decision: Run up to 6 single-threaded Stockfish 19 Lite workers (cores − 1) on different positions at once, Hash 16 MB each.
+Why: chessrank.org does the same and is ~3× faster; multi-threaded Stockfish needs cross-origin isolation (SharedArrayBuffer), which an iframe on chess.com can't get. Measured 14.4 s → 4.7 s.
+Trade-off: no shared hash between consecutive positions, so evals (and accuracy) can differ slightly from the sequential run; both are equally valid at the same depth.
+
+## 2026-12-11 — Owl coach mascot
+Decision: An original owl-with-glasses mascot (user's pick over pawn/knight), inline SVG with CSS-driven moods, plus a summary greeting.
+Why: Adds personality like chessrank's king coach while staying clearly different; inline SVG = no extra files, crisp at any size.
