@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Free Game Review for Chess.com",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "homepage_url": "https://github.com/AzizbekTolibov/free-chess-game-review",
   "description": "Review your chess.com games with a local Stockfish engine: accuracy, move classifications, eval graph and best moves, right on the game page.",
   "icons": { "128": "icon128.png" },

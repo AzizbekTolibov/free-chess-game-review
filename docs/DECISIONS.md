@@ -75,3 +75,4 @@ Rejected: An LLM/API (needs a server and keys, breaks "100% local"); long engine
 Decision: tab-fx.js draws a fragment shader (domain-warped noise aurora in chess.com green/teal, sparkles, sweep, bottom glow) on a canvas inside our cloned tab; CSS shimmer on the label.
 Why: User wanted the tab to stand out with something animated. Kept cheap: CSS-pixel canvas (~125×56), 30 fps cap, paused off-screen/hidden tab, GL context freed when chess.com re-renders, reduced-motion = still frame, CSS gradient fallback without WebGL.
 Rejected: Full-res DPR canvas (needless GPU cost); CSS-only gradient (not "shader"-level look).
+Update 2026-12-10: palette changed to yellow/gold; active state now more animated (not calmer) per user.

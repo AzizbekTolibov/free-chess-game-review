@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.7.1] — 2026-12-10
+### Changed
+- Review tab effect is now **yellow/gold** (was green).
+- While the review is open the effect gets livelier: ~2.4× faster flow, more sparkles, faster ripple on the bottom glow.
+### Fixed
+- The active Review tab now shows the same white underline as chess.com's other tabs.
+
 ## [1.7.0] — 2026-12-10
 ### Added
 - Animated **Review** tab: a small WebGL shader with flowing green/teal aurora, twinkling sparkles, a light sweep and a glowing bottom edge, plus a shimmer on the label. Brighter on hover, calmer while the review is open. Runs at 30 fps, pauses when not visible, and stays still if your system asks for reduced motion.

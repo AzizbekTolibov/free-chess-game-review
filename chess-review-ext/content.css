@@ -87,9 +87,11 @@
 #fgr-tab .fgr-fx.fgr-fx-fallback {
   background: radial-gradient(60% 90% at 50% 100%, rgba(129, 182, 76, 0.28), transparent 70%);
 }
-#fgr-tab .underlined-tabs-label, #fgr-tab .underlined-tabs-border { position: relative; z-index: 1; }
+#fgr-tab .underlined-tabs-label { position: relative; z-index: 1; }
+/* Keep chess.com's own underline styling (absolute, 3px at the bottom); just lift it above the shader. */
+#fgr-tab .underlined-tabs-border { z-index: 2; }
 #fgr-tab .underlined-tabs-label {
-  background: linear-gradient(100deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.78) 38%, #ffffff 46%, #c9ee8f 50%, #ffffff 54%, rgba(255,255,255,0.78) 62%, rgba(255,255,255,0.78) 100%);
+  background: linear-gradient(100deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.78) 38%, #ffffff 46%, #ffe08a 50%, #ffffff 54%, rgba(255,255,255,0.78) 62%, rgba(255,255,255,0.78) 100%);
   background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text;
   color: transparent !important;

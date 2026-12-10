@@ -44,3 +44,7 @@ Open: confirm on chess.com after reload.
 ## 2026-12-10 — Animated Review tab
 Done: tab-fx.js WebGL aurora/sparkle shader + label shimmer; tuned live on chess.com; v1.7.0.
 Open: none.
+
+## 2026-12-10 — Tab effect: yellow, active motion, underline fix
+Done: gold palette; active state speeds flow 2.4x and adds sparkles (uniform m); fixed underline (our CSS had overridden its absolute position); v1.7.1.
+Open: none.
