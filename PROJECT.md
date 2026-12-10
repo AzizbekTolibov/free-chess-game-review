@@ -12,8 +12,8 @@ panel on the chess.com game page. chess.com's own board is synced with the panel
 reviewed position and shows chess.com's native classification icon and a best-move arrow.
 
 ## Status
-v1.3.0, public at https://github.com/AzizbekTolibov/free-chess-game-review (release v1.3.0), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~15 s at
-depth 16), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
+v1.5.0, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.5.0), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
+depth 14), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
 counts, chess.com-style UI, a "Review" tab next to Moves / Info / Openings (inside Analysis) and a "★ Free Review" button under
 chess.com's Game Review button. Refuses games that are still in progress (fair play).
 
@@ -32,7 +32,7 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 
 ## Tech stack
 - Chrome extension, Manifest V3, plain JS/HTML/CSS, no build step — simplest to edit and load.
-- Stockfish 17.1 lite single-thread WASM (`lib/stockfish.js` + `.wasm`) — runs locally, no server, no SharedArrayBuffer needed.
+- Stockfish 19 lite single-thread WASM (stockfish.js 19.0.1, `stockfish-19-lite-single`, ~1.8 MB) (`lib/stockfish.js` + `.wasm`) — runs locally, no server, no SharedArrayBuffer needed.
 - chess.js 1.0 ESM (`lib/chess.js`) — move legality, SAN, FEN.
 - Piece images: Wikimedia set (`pieces/`, CC BY-SA 3.0), only used on the standalone page.
 
@@ -54,7 +54,7 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 - Fair play: if `game.isFinished !== true` the panel shows an error and nothing is analyzed.
 - chess.com board API (undocumented): `document.querySelector('wc-chess-board').game` — `selectLineStart()`, `moveForward()/moveBackward()`, `getSelectedNode().ply`, `markings.addOne({type:'effect', data:{square, type}})`, `markings.addOne({type:'arrow', data:{from,to,color}})`, `markings.removeOne(id)`.
 - Effect type names: Brilliant, GreatFind, BestMove, Excellent, Good, Book, Forced, Inaccuracy, Mistake, Miss, Blunder.
-- Cache: `chrome.storage.local` key `fgr:<gameId>:d<depth>` = per-position evals. Pref `fgrDepth`.
+- Cache: `chrome.storage.local` key `fgr:<gameId>:sf19:d<depth>` = per-position evals (engine tag in the key so a new engine never reuses old results; bump `ENGINE_TAG` in review.js when the engine changes). Pref `fgrDepth19`.
 - No servers, no analytics, no API keys.
 
 ## Conventions

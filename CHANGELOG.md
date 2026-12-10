@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] — 2026-12-10
+### Changed
+- Engine upgraded to **Stockfish 19 Lite**, the same engine build chess.com's analysis board uses (was 17.1). The extension is also ~5 MB smaller.
+- Depth presets re-tuned for Stockfish 19: 12 fast · **14 normal** · 16 deep. Stockfish 19 searches each depth more thoroughly, so depth 14 matches the old depth-16 speed (~10 s per game).
+- Saved reviews are tagged with the engine version, so old Stockfish 17.1 results are recalculated.
+
 ## [1.4.0] — 2026-12-10
 ### Changed
 - The **Review** tab moved into the Analysis sidebar, next to Moves / Info / Openings. The review panel opens under that row.

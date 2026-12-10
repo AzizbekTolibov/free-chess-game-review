@@ -32,3 +32,7 @@ Open: Chrome Web Store listing.
 ## 2026-12-10 — Review tab moved into Analysis
 Done: Review tab now next to Moves / Info / Openings; v1.4.0 release.
 Open: confirm after reloading the extension.
+
+## 2026-12-10 — Stockfish 19
+Done: Engine → Stockfish 19 Lite (stockfish.js 19.0.1 lite-single); depth presets 12/14/16; engine-tagged cache; benchmarked vs 17.1; v1.5.0 release.
+Open: none.

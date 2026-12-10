@@ -28,7 +28,7 @@ const S = {
   evals: [],       // per position (0..N)
   cls: [],         // per move (0..N-1)
   cur: 0,
-  depth: 16,
+  depth: 14,
   runId: 0,
 };
 
@@ -264,7 +264,9 @@ function classifyMove(i) {
 }
 
 // ---------- analysis loop ----------
-function cacheKey() { return `fgr:${S.game.id}:d${S.depth}`; }
+// Cache is per engine version: results from an older engine are not reused.
+const ENGINE_TAG = "sf19";
+function cacheKey() { return `fgr:${S.game.id}:${ENGINE_TAG}:d${S.depth}`; }
 async function cacheGet(key) {
   try { return (await chrome.storage.local.get(key))[key] || null; } catch { return null; }
 }
@@ -585,7 +587,7 @@ $("#analyze-pgn").addEventListener("click", () => {
 
 $("#depth").addEventListener("change", async (e) => {
   S.depth = +e.target.value;
-  try { await chrome.storage.local.set({ fgrDepth: S.depth }); } catch { /* ignore */ }
+  try { await chrome.storage.local.set({ fgrDepth19: S.depth }); } catch { /* ignore */ }
   if (S.game) {
     if (engine) await engine.stop();
     analyse().catch((err) => showError("Analysis failed: " + err.message));
@@ -663,7 +665,7 @@ if (EMBED) {
 
 (async () => {
   try {
-    const { fgrDepth } = await chrome.storage.local.get("fgrDepth");
+    const { fgrDepth19: fgrDepth } = await chrome.storage.local.get("fgrDepth19");
     if (fgrDepth) { S.depth = fgrDepth; $("#depth").value = String(fgrDepth); }
   } catch { /* not running as an extension page */ }
   if (EMBED) parent.postMessage({ type: "fgr-ready" }, CHESS_ORIGIN);

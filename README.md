@@ -6,11 +6,11 @@
 
 **Full chess game review on chess.com — for free, with no subscription.**
 Accuracy, Brilliant / Great / Best / Blunder / Miss move labels, eval graph and best moves,
-powered by **Stockfish 17.1** running locally in your browser.
+powered by **Stockfish 19** (the same Stockfish 19 Lite engine chess.com uses for analysis) running locally in your browser.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-81b64c.svg)](LICENSE)
 [![Chrome Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg?logo=googlechrome&logoColor=white)](chess-review-ext/manifest.json)
-[![Engine: Stockfish 17.1](https://img.shields.io/badge/Engine-Stockfish%2017.1-262522.svg)](https://stockfishchess.org/)
+[![Engine: Stockfish 19](https://img.shields.io/badge/Engine-Stockfish%2019-262522.svg)](https://stockfishchess.org/)
 [![Privacy: 100% local](https://img.shields.io/badge/Privacy-100%25%20local-81b64c.svg)](PRIVACY.md)
 
 [Install](#install) · [Features](#features) · [How it works](#how-it-works) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
@@ -40,7 +40,7 @@ chess.com game page and reviews the whole game right there. It's unlimited, priv
 | 💡 **Explanations** | "Bd6 is a blunder. Best was Qxd4" plus the engine's best line. |
 | ⏭️ **Next mistake** | Jump straight to your next inaccuracy, mistake, miss or blunder. |
 | 🔒 **Private & unlimited** | Stockfish runs on your computer (WebAssembly). No servers, no accounts, no tracking. |
-| ⚡ **Fast** | About 15 seconds per game at depth 16. Results are cached, so re-opening a game is instant. |
+| ⚡ **Fast** | About 10 seconds per game at the normal setting. Results are cached, so re-opening a game is instant. |
 | 📋 **Any PGN** | Click the toolbar icon to review any game by pasting its PGN (Lichess, OTB, books). |
 
 ## Install
@@ -76,7 +76,7 @@ Then load the `chess-review-ext` folder with **Load unpacked** as above.
 chess.com game page
  ├─ content.js      reads the finished game's moves from chess.com (with your own session),
  │                  adds the Review tab and docks the review panel on the sidebar
- ├─ review panel    runs Stockfish 17.1 (WebAssembly) on every position, classifies moves,
+ ├─ review panel    runs Stockfish 19 (WebAssembly) on every position, classifies moves,
  │  (iframe)        computes accuracy, draws the graph and move list
  └─ page-bridge.js  moves chess.com's board to the reviewed position and draws chess.com's
                     own move icon + best-move arrow on it
@@ -112,7 +112,7 @@ See [PRIVACY.md](PRIVACY.md).
 No. It checks that the game is finished and refuses otherwise. Using engine help during games breaks chess.com's fair-play rules.
 
 **Why are the numbers different from chess.com's Game Review?**
-chess.com uses its own proprietary model. This extension uses Stockfish 17.1 (lite) and open, documented formulas, so results are close but not identical.
+chess.com uses its own proprietary model. This extension uses Stockfish 19 Lite (the same engine build chess.com's analysis board shows) but open, documented formulas, so results are close but not identical.
 
 **Which browsers work?**
 Chrome and other Chromium browsers (Edge, Brave, Opera, Arc, Vivaldi). Firefox isn't supported yet.
@@ -121,7 +121,7 @@ Chrome and other Chromium browsers (Edge, Brave, Opera, Arc, Vivaldi). Firefox i
 The review panel keeps working even if the chess.com integration (tab, board sync) breaks. Please [open an issue](../../issues/new/choose).
 
 **Can I make it stronger?**
-Use the **Depth** selector in the panel: 12 (fast), 16 (normal) or 20 (deep).
+Use the **Depth** selector in the panel: 12 (fast), 14 (normal) or 16 (deep).
 
 ## Roadmap
 
