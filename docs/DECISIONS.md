@@ -104,3 +104,7 @@ Why: Adds personality like chessrank's king coach while staying clearly differen
 ## 2026-12-11 — Owl voice via on-device speech only
 Decision: Use Chrome's speechSynthesis with `localService` voices only; off by default, toggled by a speaker button.
 Why: No audio files or servers; online "Google" voices would send the spoken text to Google and break the 100%-local promise. Off by default because talking unexpectedly is annoying, and Chrome needs a click in the panel before it allows speech anyway.
+
+## 2026-12-11 — Owl voice removed
+Decision: Remove the voice entirely (no speaker button).
+Why: Browser on-device voices sound robotic. Kokoro (on-device neural TTS) was benchmarked: the 88 MB q8 model runs 2.6x slower than real time on CPU in the panel; real-time quality needs the 326 MB fp32 model on WebGPU inside a cross-origin-isolated offscreen page. A cloud TTS (what chessrank.org uses via its own /api/coach-voice) needs a paid server and breaks the 100%-local promise. User decided: no voice.

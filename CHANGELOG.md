@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] — 2026-12-11
+### Removed
+- The owl voice. Browser voices sounded robotic, and a natural AI voice would need either a paid server or a very large download. The owl keeps its faces and summary greeting.
+
 ## [1.10.0] — 2026-12-11
 ### Added
 - **Owl voice** 🔊: a speaker button in the panel header lets the owl read its messages aloud (game summary and each move's explanation), with its beak moving as it talks. Moves are spoken as words ("Bxc6+" becomes "Bishop takes c6, check"). Off by default and remembered. Uses only on-device voices (e.g. Microsoft Zira on Windows), so nothing is sent online.

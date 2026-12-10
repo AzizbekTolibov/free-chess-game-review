@@ -66,3 +66,6 @@ Done: parallel engine pool (3x faster), owl mascot with 7 moods and summary gree
 
 ## 2026-12-11 — Owl voice
 Done: speaker toggle, local TTS, SAN-to-words, talking beak; v1.10.0.
+
+## 2026-12-11 — Voice removed
+Done: Kokoro benchmarked and rejected (too slow on CPU, 326 MB for GPU); removed v1.10.0 voice; v1.11.0.

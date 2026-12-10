@@ -507,70 +507,6 @@ function setOwl(mood) {
   owl.classList.add("bob");
 }
 
-// ---------- owl voice (Chrome's built-in speech; on-device voices preferred) ----------
-const PIECE_WORD = { K: "King", Q: "Queen", R: "Rook", B: "Bishop", N: "Knight" };
-// "Bxc6+" -> "Bishop takes c6, check" so the voice reads moves like a person would.
-function sanToWords(text) {
-  return text
-    .replace(/\b\d+\.(?:\.\.)?\s*(?=[KQRBNa-hO])/g, "")
-    .replace(/O-O-O/g, "castles long").replace(/O-O/g, "castles")
-    .replace(/\b([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(=([QRBN]))?([+#])?(?![\w])/g,
-      (m, p, ff, fr, x, sq, _pr, pr, chk) => {
-        let w = p ? PIECE_WORD[p] + " " : (x && ff ? ff + " " : "");
-        w += x ? "takes " + sq : sq;
-        if (pr) w += ", promotes to " + PIECE_WORD[pr].toLowerCase();
-        if (chk) w += chk === "#" ? ", checkmate" : ", check";
-        return w;
-      })
-    .replace(/\s+/g, " ").replace(/ ([,.])/g, "$1").trim();
-}
-let voiceOn = false, lastSaid = "";
-function pickVoice() {
-  // On-device voices only: online voices (e.g. "Google US English") would send the text to a server.
-  const local = speechSynthesis.getVoices().filter((v) => v.localService);
-  const en = local.filter((v) => /^en/i.test(v.lang));
-  const pool = en.length ? en : local;
-  return pool.find((v) => /aria|jenny|zira|samantha|female/i.test(v.name)) ||
-    pool.find((v) => /en-US/i.test(v.lang)) || pool[0] || null;
-}
-function say(text) {
-  if (!voiceOn || !("speechSynthesis" in window) || !text || text === lastSaid) return;
-  lastSaid = text;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(sanToWords(text));
-  const v = pickVoice();
-  if (!v) return; // no on-device voice installed
-  u.voice = v; u.lang = v.lang;
-  u.rate = 1.05; u.pitch = 1.25;
-  const owl = $("#owl");
-  u.onstart = () => owl && owl.classList.add("talking");
-  u.onend = u.onerror = () => owl && owl.classList.remove("talking");
-  speechSynthesis.speak(u);
-}
-function setVoice(on, save) {
-  voiceOn = on;
-  const b = $("#voice");
-  b.setAttribute("aria-pressed", String(on));
-  b.title = "Owl voice: " + (on ? "on" : "off");
-  if (!on && "speechSynthesis" in window) { speechSynthesis.cancel(); $("#owl")?.classList.remove("talking"); }
-  if (save) { try { chrome.storage.local.set({ fgrVoice: on }); } catch { /* ignore */ } }
-}
-// Speak what the coach bubble says (title + explanation, not the engine line).
-function speakCoach() {
-  const box = $("#explain");
-  if (!box || !S.game || S.cls.length !== S.game.moves.length) return;
-  const t = box.querySelector(".etitle"), sub = box.querySelector(".esub");
-  if (!t) return;
-  let s = t.textContent.trim();
-  if (sub) {
-    const c = sub.cloneNode(true);
-    c.querySelectorAll(".eline").forEach((e) => e.remove());
-    const st = c.textContent.trim();
-    if (st && st !== "Analyzing…") s += (/[.!?]$/.test(s) ? " " : ". ") + st;
-  }
-  say(s);
-}
-
 function moveLabel(i) {
   const mv = S.game.moves[i];
   const n = mv.before.split(" ")[5] || "";
@@ -620,7 +556,6 @@ function renderExplain() {
     const sm = coachSummary();
     setOwl(sm.mood);
     box.innerHTML = `<div class="etext"><div class="etitle">${esc(sm.title)}</div><div class="esub">${sm.sub}</div></div>`;
-    speakCoach();
     return;
   }
   if (!ready && !S.cls[k - 1]) setOwl("think");
@@ -645,7 +580,6 @@ function renderExplain() {
   if (BAD.has(cls.k) && before.best) line = `Best line: ${esc(pvToSan(mv.before, before.pv, 5))}`;
   else if (after.pv && after.pv.length && after.mate !== 0) line = `Next: ${esc(pvToSan(mv.after, after.pv, 4))}`;
   if (line) sub += `<div class="eline">${line}</div>`;
-  queueMicrotask(speakCoach);
   box.innerHTML = `${badge(cls.k)}<div class="etext"><div class="etitle cls" style="--cc:${CLS[cls.k].color}">${esc(mv.san)} ${CLS[cls.k].phrase}</div>
     <div class="esub">${sub}</div></div>${chip(after)}`;
 }
@@ -814,18 +748,12 @@ if (EMBED) {
 
 (async () => {
   try {
-    const { fgrDepth19: fgrDepth, fgrVoice } = await chrome.storage.local.get(["fgrDepth19", "fgrVoice"]);
+    const { fgrDepth19: fgrDepth } = await chrome.storage.local.get("fgrDepth19");
     if (fgrDepth) { S.depth = fgrDepth; $("#depth").value = String(fgrDepth); }
-    if (fgrVoice) setVoice(true, false);
   } catch { /* not running as an extension page */ }
   if (EMBED) parent.postMessage({ type: "fgr-ready" }, CHESS_ORIGIN);
 })();
 
-$("#voice").addEventListener("click", () => {
-  setVoice(!voiceOn, true);
-  if (voiceOn) { lastSaid = ""; speakCoach(); }
-});
-if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 // Test hook: lets a local harness feed a chess.com-style payload.
 window.__fgrLoad = (payload) => startReview(gameFromTCN(payload));
 // Debug hook: read the review state (evals, classifications) from the console.
