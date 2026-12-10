@@ -49,7 +49,7 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 | `chess-review-ext/lib/` | Stockfish + chess.js + their licenses |
 | `assets/` | Screenshots used by README |
 | `tools/serve.js` | Tiny static server for testing the panel in a normal browser tab |
-| `docs/` | DECISIONS (why), TASKS (todo), WORKLOG (history) |
+| `docs/` | DECISIONS (why), TASKS (todo), WORKLOG (history); also the GitHub Pages site: `index.html` (landing page, SEO meta + JSON-LD), `img/` (incl. `social.png` 1280×640 share card), `sitemap.xml` |
 
 ## Data & integrations
 - `https://www.chess.com/callback/live/game/<id>` (or `/daily/`) — fetched by content.js with the user's session. Returns `game.moveList` (TCN-encoded), `game.pgnHeaders`, `game.isFinished`, `players.top/bottom`.
