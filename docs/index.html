@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Chess.com Game Review — Unlimited, No Premium (Chrome Extension)</title>
+<meta name="description" content="Free, unlimited chess.com Game Review with Stockfish 19. Accuracy, Brilliant / Great / Best / Blunder / Miss moves, eval bar, graph and plain-English explanations, right inside chess.com. No subscription, 100% private.">
+<link rel="canonical" href="https://azizbektolibov.github.io/free-chess-game-review/">
+<link rel="icon" href="img/icon.png">
+<meta name="theme-color" content="#302e2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Chess.com Game Review — Unlimited, No Premium">
+<meta property="og:description" content="Full game review on chess.com for free: accuracy, Brilliant and Blunder moves, eval bar and explanations, powered by Stockfish 19 running in your browser.">
+<meta property="og:url" content="https://azizbektolibov.github.io/free-chess-game-review/">
+<meta property="og:image" content="https://azizbektolibov.github.io/free-chess-game-review/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Free Game Review for Chess.com",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Edge, Brave, Opera (Chromium)",
+      "description": "Free, open-source Chrome extension that gives an unlimited chess.com game review with Stockfish 19: accuracy, move classifications, eval bar, eval graph, best moves and explanations.",
+      "url": "https://azizbektolibov.github.io/free-chess-game-review/",
+      "downloadUrl": "https://github.com/AzizbekTolibov/free-chess-game-review/releases/latest",
+      "softwareVersion": "1.8.0",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://azizbektolibov.github.io/free-chess-game-review/img/on-chesscom.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "codeRepository": "https://github.com/AzizbekTolibov/free-chess-game-review"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is there a free chess.com Game Review?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Free Game Review for Chess.com is a free, open-source Chrome extension that adds an unlimited Game Review to chess.com, with accuracy, Brilliant/Great/Best/Blunder/Miss labels, an eval bar and explanations. It runs Stockfish 19 locally in your browser." } },
+        { "@type": "Question", "name": "How do I review chess.com games without Premium or after the daily limit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Install the extension, open any finished game on chess.com and click the Review tab next to Moves, Info and Openings. There is no daily limit because the engine runs on your own computer." } },
+        { "@type": "Question", "name": "Does it send my games anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser. There are no servers, accounts, analytics or trackers." } },
+        { "@type": "Question", "name": "Can it be used during a live game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It only analyzes finished games and refuses games that are still in progress, in line with chess.com fair-play rules." } },
+        { "@type": "Question", "name": "Which engine does it use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Stockfish 19 Lite compiled to WebAssembly, the same engine build chess.com's analysis board shows. A full game takes about 10 seconds at the normal depth." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#302e2b; --panel:#262522; --line:#3c3a37; --text:#e8e6e3; --mute:#a7a6a2; --green:#81b64c; --green-d:#45753c; --gold:#fac22e; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, "Segoe UI", system-ui, Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand { display:flex; gap:10px; align-items:center; font-weight:700; color:var(--text); text-decoration:none; }
+  .brand img { width:32px; height:32px; border-radius:8px; }
+  nav a { color:var(--mute); text-decoration:none; margin-left:22px; font-size:15px; }
+  nav a:hover { color:var(--text); }
+  .hero { text-align:center; padding:48px 0 32px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 54px); line-height:1.1; margin:0 0 16px; letter-spacing:-.02em; }
+  .hero h1 em { font-style:normal; color:var(--green); }
+  .hero p.lede { font-size: 19px; color:var(--mute); max-width: 680px; margin: 0 auto 28px; }
+  .cta { display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:8px; font-weight:700; text-decoration:none; font-size:17px; }
+  .btn.primary { background:var(--green); color:#fff; box-shadow: 0 4px 0 var(--green-d); }
+  .btn.primary:hover { background:#95c95f; }
+  .btn.ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+  .small { color:var(--mute); font-size:14px; margin-top:14px; }
+  figure.shot { margin: 36px auto 0; max-width: 1000px; }
+  figure.shot img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  figure.shot figcaption { color:var(--mute); font-size:14px; margin-top:12px; }
+  section { padding: 56px 0; border-top:1px solid var(--line); }
+  h2 { font-size: 30px; margin:0 0 24px; letter-spacing:-.01em; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--mute); font-size:15px; }
+  .labels { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .labels span { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:14px; }
+  ol.steps { padding-left: 20px; } ol.steps li { margin: 6px 0; }
+  code { background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:4px; font-size: 14px; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--mute); margin:10px 0 0; }
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--mute); font-size:14px; }
+  @media (max-width: 640px) { nav a:not(:last-child) { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Free Game Review</a>
+    <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/AzizbekTolibov/free-chess-game-review">GitHub</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Free chess.com Game Review.<br><em>Unlimited. No Premium.</em></h1>
+      <p class="lede">A free Chrome extension that reviews every finished chess.com game right on the game page: accuracy, Brilliant and Blunder moves, eval bar, graph and plain-English explanations, powered by Stockfish 19 running on your own computer.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/AzizbekTolibov/free-chess-game-review/releases/latest">Download free</a>
+        <a class="btn ghost" href="https://github.com/AzizbekTolibov/free-chess-game-review">View on GitHub</a>
+      </div>
+      <p class="small">Chrome · Edge · Brave · Opera · open source (GPL-3.0) · no account, no tracking</p>
+      <figure class="shot">
+        <img src="img/on-chesscom.jpg" width="1288" height="924" alt="Free Game Review inside chess.com: Review tab next to Moves, Info and Openings, review panel with accuracy and move classifications, blunder icon and best-move arrow on the board, eval bar beside the board">
+        <figcaption>Looks like part of chess.com. The Review tab, the icon and arrow on the board, and the eval bar are all from the extension.</figcaption>
+      </figure>
+    </div>
+
+    <section id="features">
+      <h2>Everything chess.com's Game Review shows, for free</h2>
+      <div class="grid">
+        <div class="card"><h3>🎯 Accuracy for both players</h3><p>Based on how much winning chance each move gave away.</p></div>
+        <div class="card"><h3>🏷️ Move classifications</h3><p>Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake, Miss and Blunder. Click a count to jump there.</p></div>
+        <div class="card"><h3>💡 Explanations in plain words</h3><p>"This permits e5, forking the bishop and the knight. Qxd4 was the move, winning a pawn."</p></div>
+        <div class="card"><h3>📊 Eval bar &amp; graph</h3><p>A chess.com-style eval bar beside the board and a clickable evaluation graph.</p></div>
+        <div class="card"><h3>🔁 Synced with chess.com's board</h3><p>Move icons and best-move arrows appear on chess.com's own board as you step through.</p></div>
+        <div class="card"><h3>♾️ Unlimited &amp; private</h3><p>Stockfish 19 runs in your browser (WebAssembly). No daily limit, no servers, nothing uploaded.</p></div>
+        <div class="card"><h3>⚡ Fast</h3><p>About 10 seconds per game. Reviews are cached, so reopening a game is instant.</p></div>
+        <div class="card"><h3>⏭️ Next mistake</h3><p>Jump straight to your next inaccuracy, mistake, miss or blunder.</p></div>
+        <div class="card"><h3>📋 Any PGN</h3><p>Review games from Lichess, over-the-board or books by pasting a PGN.</p></div>
+      </div>
+      <div class="labels" aria-label="Move labels">
+        <span>!! Brilliant</span><span>! Great</span><span>★ Best</span><span>Excellent</span><span>Good</span><span>Book</span><span>?! Inaccuracy</span><span>? Mistake</span><span>✕ Miss</span><span>?? Blunder</span>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install in one minute</h2>
+      <ol class="steps">
+        <li>Download <a href="https://github.com/AzizbekTolibov/free-chess-game-review/releases/latest">the latest release zip</a> and unzip it.</li>
+        <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b> (top right).</li>
+        <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
+        <li>Open any finished game on chess.com and click the <b>Review</b> tab.</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details open><summary>Is there a free chess.com Game Review?</summary><p>Yes. This extension adds an unlimited Game Review to chess.com for free, with accuracy, move labels, an eval bar and explanations. It runs Stockfish 19 locally in your browser.</p></details>
+      <details><summary>How do I review chess.com games without Premium or after the daily limit?</summary><p>Install the extension, open a finished game and click the Review tab next to Moves, Info and Openings. There is no limit because the engine runs on your computer.</p></details>
+      <details><summary>Does it send my games anywhere?</summary><p>No. There are no servers, accounts, analytics or trackers. See the <a href="https://github.com/AzizbekTolibov/free-chess-game-review/blob/main/PRIVACY.md">privacy policy</a>.</p></details>
+      <details><summary>Can it be used during a live game?</summary><p>No. It refuses games that are still in progress, in line with chess.com fair-play rules.</p></details>
+      <details><summary>Why are the numbers a little different from chess.com's?</summary><p>chess.com uses a proprietary model. This extension uses the same Stockfish 19 Lite engine with open, documented formulas, so results are close but not identical.</p></details>
+      <details><summary>Which browsers work?</summary><p>Chrome and other Chromium browsers: Edge, Brave, Opera, Arc, Vivaldi.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    Open source under GPL-3.0 · <a href="https://github.com/AzizbekTolibov/free-chess-game-review">GitHub</a> · <a href="https://github.com/AzizbekTolibov/free-chess-game-review/issues">Report an issue</a><br>
+    Independent project, not affiliated with, endorsed by, or sponsored by Chess.com. "Chess.com" is a trademark of its owner.
+  </footer>
+</div>
+</body>
+</html>

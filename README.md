@@ -23,16 +23,17 @@ Hit the daily limit on chess.com's Game Review? This extension adds its own **Re
 chess.com game page and reviews the whole game right there. It's unlimited, private, and works on every finished game.
 
 <p align="center">
-  <img src="assets/review-panel.jpg" width="380" alt="Free Game Review panel: accuracy for both players, move classifications (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake, Miss, Blunder), eval graph and move list">
-  &nbsp;&nbsp;
-  <img src="assets/standalone-board.jpg" width="380" alt="Move explanation with best-move arrow and classification badge on the board">
+  <img src="assets/on-chesscom.jpg" width="900" alt="Free Game Review running inside chess.com: a Review tab next to Moves, Info and Openings, the review panel with accuracy and move classifications, a blunder icon and best-move arrow on chess.com's board, and an eval bar beside the board">
+  <br><sub>It looks like part of chess.com: the <b>Review</b> tab, the move icon and arrow on the board, and the eval bar on the left are all added by the extension.</sub>
 </p>
+
+<p align="center"><b>🌐 <a href="https://azizbektolibov.github.io/free-chess-game-review/">Website</a></b> · <b>⬇️ <a href="../../releases/latest">Download the latest release</a></b></p>
 
 ## Features
 
 | | |
 |---|---|
-| ♟️ **Lives inside chess.com** | A **Review** tab inside Analysis, next to Moves / Info / Openings, plus a **★ Free Review** button under the Game Review button. |
+| ♟️ **Looks native on chess.com** | A **Review** tab inside Analysis, next to Moves / Info / Openings, styled like chess.com's own tabs (with a subtle animated glow), plus a **★ Free Review** button under the Game Review button. |
 | 🎯 **Accuracy score** | Accuracy for both players, based on how much winning chance each move gave away. |
 | 🏷️ **Move classifications** | Brilliant `!!`, Great `!`, Best, Excellent, Good, Book, Inaccuracy `?!`, Mistake `?`, Miss, Blunder `??`, Forced. Click any count to jump to those moves. |
 | 🔁 **Synced with chess.com's board** | Stepping through the review moves chess.com's own board and shows the move icon and a best-move arrow on it. Clicking moves on chess.com's board moves the review too. |
@@ -42,6 +43,7 @@ chess.com game page and reviews the whole game right there. It's unlimited, priv
 | ⏭️ **Next mistake** | Jump straight to your next inaccuracy, mistake, miss or blunder. |
 | 🔒 **Private & unlimited** | Stockfish runs on your computer (WebAssembly). No servers, no accounts, no tracking. |
 | ⚡ **Fast** | About 10 seconds per game at the normal setting. Results are cached, so re-opening a game is instant. |
+| 🔇 **Quiet jumps** | Jumping far through the game (start/end, the graph) plays one move sound, not dozens. |
 | 📋 **Any PGN** | Click the toolbar icon to review any game by pasting its PGN (Lichess, OTB, books). |
 
 ## Install
@@ -156,5 +158,5 @@ The extension relies on parts of chess.com's website that may change at any time
 Keywords: free chess.com game review, chess.com game review without premium, chess.com game review without subscription,
 chess.com review limit, unlimited chess game review, free chess analysis chrome extension, stockfish chrome extension,
 chess accuracy calculator, brilliant move finder, blunder checker, chess move classification, chess game analysis free,
-stockfish 17 wasm, chess review extension, chess.com analysis extension
+stockfish 19 wasm, stockfish 19 lite, chess review extension, chess.com analysis extension
 -->

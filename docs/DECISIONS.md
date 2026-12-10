@@ -86,3 +86,8 @@ Rejected: Muting the whole page/audio (affects other chess.com sounds); keeping 
 Decision: Render our bar inside chess.com's existing (empty) `#board-layout-evaluation` slot from page-bridge (MAIN world, so it can read `flipped`). Fill = White win % (same formula as accuracy), number on the better side, as chess.com does.
 Why: User asked for chess.com's eval bar; using chess.com's slot gives exact placement without layout hacks.
 Rejected: Absolutely-positioned overlay next to the board (breaks on resize/layout changes); linear cp scale (win % reads better and matches our graph).
+
+## 2026-12-10 — GitHub Pages landing page for search
+Decision: Serve a single static landing page from `/docs` (GitHub Pages) with a search-focused title, meta description, Open Graph card, JSON-LD (SoftwareApplication + FAQPage) and a sitemap; README screenshots use anonymised "You / Opponent" names.
+Why: GitHub repo pages rank poorly for phrases like "free chess.com game review"; a fast page with structured data and FAQ answers is what Google (and AI search) index well.
+Rejected: Separate gh-pages branch (more to maintain); a custom domain (costs money; can be added later).

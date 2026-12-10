@@ -57,3 +57,6 @@ Done: muted multi-move jumps + single final sound; verified with audio counter o
 
 ## 2026-12-10 — Eval bar
 Done: eval bar in chess.com eval slot (flip-aware, animates, yields to chess.com own bar); verified live (+0.7, -3.4, flipped); v1.8.0.
+
+## 2026-12-10 — README refresh + SEO
+Done: hero screenshot of the extension on chess.com (anonymised), landing page docs/index.html, social card, sitemap, Pages enabled, repo description/homepage updated.
