@@ -1,0 +1,57 @@
+# Decisions
+
+## 2026-12-10 — Run Stockfish locally instead of scraping chessitup.com
+Decision: Bundle Stockfish 17.1 lite (WASM, single-thread) in the extension.
+Why: Unlimited, private, no dependency on a third-party site; ~15 s per game at depth 16.
+Rejected: Automating chessitup.com (fragile, slow, depends on their site).
+
+## 2026-12-10 — Get moves from chess.com's callback endpoint
+Decision: content.js fetches `/callback/{live|daily}/game/<id>` and decodes TCN moves.
+Why: Instant and exact, works with the user's session. Public API can lag and needs month lookup.
+Rejected: Scraping the move list DOM (fragile).
+
+## 2026-12-10 — Panel is an extension page in an iframe drawer
+Decision: review.html runs inside an iframe on chess.com.
+Why: Extension pages can use ES modules, Web Workers and WASM; isolated from chess.com's CSS.
+Rejected: Injecting UI directly into chess.com's DOM (style clashes, CSP for workers).
+
+## 2026-12-10 — Classification by win-% loss
+Decision: Lichess win-% formula; loss <2 Excellent, <5 Good, <10 Inaccuracy, <20 Mistake, else Blunder; Best = engine top move; Great = only good move (gap ≥20%); Brilliant = sound sacrifice; Miss = failed to punish opponent's mistake; Book = first 10 plies near-equal.
+Update: Miss rule refined below ("Miss covers failing to punish").
+Why: Close to chess.com's categories without their proprietary model.
+Rejected: Raw centipawn thresholds (bad at extreme evals).
+
+## 2026-12-10 — "Miss" covers failing to punish, even big swings (replaces part of the rule above)
+Decision: A move becomes Miss (instead of Inaccuracy/Mistake/Blunder) when the opponent's previous move lost ≥10% win chance, the mover was clearly better (≥60% win chance) because of it, and after the move the mover is no worse than before the opponent's error (−15% slack).
+Why: User reported too many false blunders. In the test game, 3 of White's 5 "blunders" were just not taking a gift (repeatedly missing a fork); chess.com calls those Miss. The ≥60% condition stops moves that re-allow a threat (real blunders) from becoming Miss.
+Rejected: Flattening the win-% curve for low ratings (would also downgrade genuine piece-hanging blunders); raising the blunder threshold (same problem).
+
+## 2026-12-10 — Sync chess.com's board via its own API
+Decision: page-bridge.js (MAIN world) drives `wc-chess-board.game` and uses its native effect icons/arrows.
+Why: Shows reviews on the real board with chess.com's own icons; also lets board moves drive the panel.
+Rejected: Drawing our own overlay over the canvas (alignment and flip issues).
+
+## 2026-12-10 — Match chess.com's sidebar look; hide our board when embedded
+Decision: Restyle the panel with chess.com's sidebar tokens; in embedded mode remove the panel's own board/eval bar (chess.com's board shows it) and dock the panel over chess.com's sidebar.
+Why: User asked for the UI to match chess.com; duplicate board wastes space once sync exists.
+Rejected: Copying chess.com's images/fonts (not ours to redistribute) — we draw our own icons.
+
+## 2026-12-10 — Inline launch button + panel docked over the sidebar
+Decision: Insert "★ Free Review" directly after chess.com's Game Review link (re-checked every 700 ms because chess.com re-renders), and position the panel exactly over `.board-layout-sidebar` (re-measured on resize/scroll/500 ms). Fallbacks: floating button, right-hand drawer.
+Why: Feels like part of chess.com; the sidebar is 500 px, which fits the panel.
+Rejected: Replacing/hijacking chess.com's own Game Review button (confusing, more fragile).
+
+## 2026-12-10 — "Review" tab in chess.com's sidebar tab bar
+Decision: Clone one of chess.com's inactive tabs (so it inherits their styling), relabel it "Review" with our star icon, append it to `.tabs-component`. Clicking it shows the panel docked under the tab bar; our tab gets `tabs-active` and CSS dims chess.com's active tab (we never touch their React-managed classes). Clicking any chess.com tab closes our panel. Re-inserted every 700 ms if chess.com re-renders.
+Why: User asked for it; it's the most native-feeling entry point.
+Rejected: Toggling chess.com's own tab classes (React would overwrite them / could desync its state); building a tab from scratch (style drift).
+
+## 2026-12-10 — Finished games only (fair-play guard)
+Decision: content.js refuses to analyze when chess.com's `game.isFinished !== true`.
+Why: Publishing publicly; engine help during games is cheating on chess.com. Must never be removed (also stated in CONTRIBUTING).
+Rejected: Hiding the UI during games only (the guard on the data path is what matters).
+
+## 2026-12-10 — Public release: GPL-3.0, generic repo name, no personal contact
+Decision: License GPL-3.0; repo name `free-chess-game-review` (no trademark in the repo name; "for Chess.com" only in descriptive text + disclaimer); support via GitHub Issues instead of personal email; README screenshots use the public-domain Opera Game (1858) instead of real users' games.
+Why: Stockfish is GPL-3.0 so the bundle must be too; avoids trademark confusion; avoids spam and exposing private data; real games would expose other players' usernames.
+Rejected: MIT (incompatible with bundled GPL Stockfish); personal email in README.

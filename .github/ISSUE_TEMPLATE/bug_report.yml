@@ -1,0 +1,34 @@
+name: Bug report
+description: Something doesn't work, or a move label looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game link or PGN
+      description: A finished chess.com game link, or paste the PGN below.
+  - type: input
+    id: move
+    attributes:
+      label: Move (if a label looks wrong)
+      placeholder: "e.g. 15.a4 marked Blunder"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "e.g. Chrome 131 on Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown in chrome://extensions
+      placeholder: "1.3.0"

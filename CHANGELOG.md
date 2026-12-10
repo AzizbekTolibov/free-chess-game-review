@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.3.0] — 2026-12-10 — First public release
+### Added
+- Fair-play guard: games that are still in progress are never analyzed.
+- Privacy policy, contributing guide, issue templates.
+### Changed
+- "Miss" now covers failing to punish an opponent's error, even after a big swing. This reduces false "Blunder" labels.
+- "Next mistake" and "Next" buttons are now the same size.
+- Scrollbars match chess.com's thin dark style.
+
+## [1.2.0] — 2026-12-10
+### Added
+- **Review** tab in chess.com's sidebar tab bar (next to Analysis / New Game / Games / Players).
+
+## [1.1.0] — 2026-12-10
+### Added
+- Two-way sync with chess.com's board: position, chess.com's native move icons, best-move arrow.
+- Clickable classification counts (jump to / cycle through moves of that type).
+- chess.com-style panel design, docked on chess.com's sidebar; **★ Free Review** button under Game Review.
+
+## [1.0.0] — 2026-12-10
+### Added
+- Local Stockfish 17.1 (WebAssembly) game review: accuracy, move classifications, eval graph, best moves, move list.
+- Loads games directly from chess.com game pages; standalone page for any PGN.
+- Cached results; depth selector.

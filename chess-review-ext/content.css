@@ -1,0 +1,84 @@
+#fgr-launch {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #81b64c;
+  color: #fff;
+  font: 800 16px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+  box-shadow: 0 4px 0 #45753c, 0 8px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.1s;
+}
+#fgr-launch:hover { filter: brightness(1.08); }
+#fgr-launch:active { transform: translateY(2px); box-shadow: 0 2px 0 #45753c, 0 4px 10px rgba(0, 0, 0, 0.35); }
+#fgr-launch[hidden] { display: none; }
+
+/* Full-width primary button placed under chess.com's own "Game Review" button */
+#fgr-launch-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  margin: 10px 0 6px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #81b64c;
+  color: #fff;
+  font: 800 18px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+  box-shadow: 0 4px 0 #45753c;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+#fgr-launch-inline:hover { background: #95c35c; }
+#fgr-launch-inline:active { transform: translateY(2px); box-shadow: 0 2px 0 #45753c; }
+#fgr-launch-inline .fgr-star { font-size: 18px; }
+
+/* "Review" tab: while our panel is shown, chess.com's own active tab looks inactive
+   (values measured from chess.com's inactive tabs) and ours uses their active style. */
+.tabs-component.fgr-on > .tabs-tab.tabs-active:not(#fgr-tab) { background-color: rgba(0, 0, 0, 0.14) !important; }
+.tabs-component.fgr-on > .tabs-tab.tabs-active:not(#fgr-tab) .tabs-icon { color: rgba(255, 255, 255, 0.5) !important; }
+.tabs-component.fgr-on > .tabs-tab.tabs-active:not(#fgr-tab) .tabs-label { color: rgba(255, 255, 255, 0.72) !important; }
+#fgr-tab .tabs-icon svg { width: 24px; height: 24px; }
+
+/* Fallback: right-docked full-height drawer */
+#fgr-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 460px;
+  max-width: 100vw;
+  z-index: 2147483001;
+  background: #262522;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5);
+  transform: translateX(105%);
+  transition: transform 0.22s ease;
+}
+#fgr-drawer.fgr-open { transform: translateX(0); }
+
+/* Docked on top of chess.com's sidebar (position set inline by content.js) */
+#fgr-drawer.fgr-docked {
+  max-width: none;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#fgr-drawer.fgr-docked.fgr-open { transform: none; opacity: 1; pointer-events: auto; }
+#fgr-drawer.fgr-docked.fgr-under-tabs { border-radius: 0 0 5px 5px; transform: none; }
+
+#fgr-drawer iframe { width: 100%; height: 100%; border: 0; display: block; color-scheme: dark; background: #262522; }

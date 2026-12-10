@@ -1,0 +1,87 @@
+# Free Game Review for Chess.com — Developer Handbook
+
+> **Handoff prompt** — paste into a new chat/model:
+> "You're continuing work on Free Game Review (a Chrome extension). Read PROJECT.md, then docs/DECISIONS.md and docs/TASKS.md before changing anything. Follow the conventions listed. Ask before reversing any decision in DECISIONS.md."
+
+This file is for people (and AI agents) working on the code. Users should start with [README.md](README.md).
+
+## What it is
+A Chrome extension that gives a chess.com-style Game Review for free. It runs Stockfish locally
+in the browser, classifies every move (Brilliant … Blunder), computes accuracy, and shows it in a
+panel on the chess.com game page. chess.com's own board is synced with the panel: it jumps to the
+reviewed position and shows chess.com's native classification icon and a best-move arrow.
+
+## Status
+v1.3.0, usable, last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~15 s at
+depth 16), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
+counts, chess.com-style UI, a "Review" tab in chess.com's sidebar tab bar and a "★ Free Review" button under
+chess.com's Game Review button. Refuses games that are still in progress (fair play).
+
+## How to run / use
+1. Chrome → `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → pick the `chess-review-ext` folder.
+2. Open a finished game on chess.com (e.g. `https://www.chess.com/game/live/<id>`), click the **Review** tab
+   (star icon, right of Players) or the **★ Free Review** button. Click any chess.com tab to switch back.
+3. After editing code: click the reload icon on the extension in `chrome://extensions`, then refresh the chess.com tab.
+4. Testing the panel without Chrome: from the project root run `node tools/serve.js` (port 8765, or set `PORT`).
+   Then open
+   - `http://localhost:8765/review.html?embed=1` — the panel as it appears on chess.com (no board), or
+   - `http://localhost:8765/review.html` — the standalone page (paste a PGN; has its own board).
+   In the browser console, `window.__fgrLoad(payload)` loads a chess.com-style game (see "Test payload" below).
+   `http://localhost:8765/` itself is a 404 — that's expected. In embedded mode outside chess.com, a console
+   warning about postMessage target origin is expected (there's no chess.com parent).
+
+## Tech stack
+- Chrome extension, Manifest V3, plain JS/HTML/CSS, no build step — simplest to edit and load.
+- Stockfish 17.1 lite single-thread WASM (`lib/stockfish.js` + `.wasm`) — runs locally, no server, no SharedArrayBuffer needed.
+- chess.js 1.0 ESM (`lib/chess.js`) — move legality, SAN, FEN.
+- Piece images: Wikimedia set (`pieces/`, CC BY-SA 3.0), only used on the standalone page.
+
+## File map
+| Path | What it is |
+|---|---|
+| `chess-review-ext/manifest.json` | Extension manifest (content scripts, web-accessible resources, CSP allowing WASM) |
+| `chess-review-ext/content.js` / `content.css` | Runs on chess.com: detects game URL, adds the Review tab + launch button, opens the panel (iframe docked on the sidebar), fetches game data from `/callback/live/game/<id>`, refuses unfinished games, relays sync messages |
+| `chess-review-ext/page-bridge.js` | Runs inside chess.com's page (MAIN world): drives `wc-chess-board`'s `game` API — go to ply, draw effects/arrows, report board moves |
+| `chess-review-ext/review.html/.css/.js` | The review panel UI + engine loop + classification. Embedded mode = `?embed=1` |
+| `chess-review-ext/background.js` | Toolbar icon opens `review.html` as a standalone page |
+| `chess-review-ext/lib/` | Stockfish + chess.js + their licenses |
+| `assets/` | Screenshots used by README |
+| `tools/serve.js` | Tiny static server for testing the panel in a normal browser tab |
+| `docs/` | DECISIONS (why), TASKS (todo), WORKLOG (history) |
+
+## Data & integrations
+- `https://www.chess.com/callback/live/game/<id>` (or `/daily/`) — fetched by content.js with the user's session. Returns `game.moveList` (TCN-encoded), `game.pgnHeaders`, `game.isFinished`, `players.top/bottom`.
+- Fair play: if `game.isFinished !== true` the panel shows an error and nothing is analyzed.
+- chess.com board API (undocumented): `document.querySelector('wc-chess-board').game` — `selectLineStart()`, `moveForward()/moveBackward()`, `getSelectedNode().ply`, `markings.addOne({type:'effect', data:{square, type}})`, `markings.addOne({type:'arrow', data:{from,to,color}})`, `markings.removeOne(id)`.
+- Effect type names: Brilliant, GreatFind, BestMove, Excellent, Good, Book, Forced, Inaccuracy, Mistake, Miss, Blunder.
+- Cache: `chrome.storage.local` key `fgr:<gameId>:d<depth>` = per-position evals. Pref `fgrDepth`.
+- No servers, no analytics, no API keys.
+
+## Conventions
+- UI follows chess.com's dark sidebar look (tokens in `review.css :root`): page `#302e2b`, panel `#262522`,
+  text `rgba(255,255,255,.85)`, muted `rgba(255,255,255,.5)`, green `#81b64c` with `#45753c` bottom edge,
+  system font stack `-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif`,
+  scrollbars `scrollbar-color: rgba(0,0,0,.5) transparent; scrollbar-width: thin` (same as chess.com).
+- Do not copy chess.com's images, fonts or logo into the extension; draw our own icons (CSS/SVG).
+- Panel ↔ content.js messages: `fgr-ready`, `fgr-loading`, `fgr-game`, `fgr-error`, `fgr-close`, `fgr-sync`, `fgr-board-ply`, `fgr-resync`. content.js ↔ bridge: `source: "fgr-bridge"` / `"fgr-page"`.
+- Don't change classification thresholds or the engine loop without logging it in DECISIONS.md.
+- Never remove the unfinished-game guard.
+- License: GPL-3.0 (required because Stockfish is GPL-3.0).
+
+## Known issues & limits
+- Classifications approximate chess.com's; Brilliant/Great use simple heuristics.
+- Debug: `window.__fgrState()` in the panel console returns evals + classifications for checking labels.
+- Board sync depends on chess.com's undocumented board API; a chess.com update can break it (panel still works).
+- Docking uses `.board-layout-sidebar`; the Review tab clones a `.tabs-component .tabs-tab`; the inline button looks for a link/button with "Game Review" text. If chess.com renames these, it falls back to the right-hand drawer and floating button.
+- Standalone page: no way to load a second PGN without reloading the page.
+- The coach bubble's height changes with text length, so the content below shifts slightly between moves.
+
+## Next steps
+1. Optional: eval bar next to chess.com's board.
+2. Optional: "Retry" mode — practice the position before a mistake.
+3. Small polish: "New PGN" button on the standalone page; fixed coach bubble height.
+
+## Test payload (Morphy vs Duke Karl / Count Isouard, Paris 1858 — "The Opera Game", public domain)
+```js
+window.__fgrLoad({id:"opera-1858",moveList:"mC0KgvZRlB6EBKEvdvRKfA!Tvr70bsYQcMXHsHQHAH5Zec47dZ7Zhd0SHZTZr5Z5d7",headers:{White:"Paul Morphy",Black:"Duke Karl / Count Isouard",Result:"1-0"},initialFen:null,orientation:"w"})
+```

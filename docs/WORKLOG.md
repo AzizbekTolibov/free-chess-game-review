@@ -1,0 +1,25 @@
+# Worklog
+
+## 2026-12-10 — Build extension + board sync
+Done: MV3 extension with local Stockfish review panel on chess.com; TCN decoding; classification + accuracy; PGN page; two-way sync with chess.com's board using its native effect icons and arrows; clickable counts.
+Team: Boss only (small enough to do directly).
+Open: —
+
+## 2026-12-10 — Match chess.com's UI
+Done: Captured chess.com sidebar styles from the live page; panel restyled (coach bubble, graph, players/accuracy, classification table, chess.com move list, sticky controls, SVG icons); embedded mode drops duplicate board; panel docks over chess.com's sidebar; inline launch button under Game Review. Project docs + test server added.
+Team: UI Builder (sonnet) — restyle + docking, 1 round · QA Inspector (sonnet) — 6/6 criteria pass, edge cases pass, 3 minor findings + docs gap (fixed) · Boss — style capture, review, live-page simulation of docking/button, docs.
+Open: verify docking with the reloaded extension; minor polish items in TASKS.md.
+
+## 2026-12-10 — Review tab in chess.com sidebar
+Done: Inspected chess.com tab bar (div.tabs-tab, data-tab, tabs-active); added cloned "Review" tab with star icon; panel docks under the tab bar; chess.com tabs switch back; version 1.2.0. Verified by running the tab code on the live page (styling, open/close, board untouched).
+Team: Boss only (small enough to do directly).
+Open: confirm with the reloaded extension.
+
+## 2026-12-10 — Scrollbars
+Done: Panel scrollbars match chess.com (`scrollbar-color: rgba(0,0,0,.5) transparent; scrollbar-width: thin`, read from chess.com stylesheet).
+Team: Boss only.
+
+## 2026-12-10 — Fewer false blunders
+Done: Dumped evals for the test game; found missed punishments counted as blunders. Refined Miss rule (opponent erred ≥10%, mover ≥60%, no worse than before their error −15%). White blunders 5→2, misses 1→4; Black keeps 3 real blunders. Added `window.__fgrState()` debug hook.
+Team: Boss only.
+Open: check labels on a few more games.

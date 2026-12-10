@@ -1,0 +1,8 @@
+# Local tooling / private references
+.claude/
+docs/ref-chesscom-game-page.jpg
+*.zip
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
