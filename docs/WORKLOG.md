@@ -36,3 +36,7 @@ Open: confirm after reloading the extension.
 ## 2026-12-10 — Stockfish 19
 Done: Engine → Stockfish 19 Lite (stockfish.js 19.0.1 lite-single); depth presets 12/14/16; engine-tagged cache; benchmarked vs 17.1; v1.5.0 release.
 Open: none.
+
+## 2026-12-10 — Move explanations
+Done: explain.js (forks, attacks, hanging pieces, material, mates, misses, recaptures); chips in coach bubble; tested on a real 56-ply game; v1.6.0.
+Open: confirm on chess.com after reload.

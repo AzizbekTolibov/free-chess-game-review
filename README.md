@@ -37,7 +37,7 @@ chess.com game page and reviews the whole game right there. It's unlimited, priv
 | 🏷️ **Move classifications** | Brilliant `!!`, Great `!`, Best, Excellent, Good, Book, Inaccuracy `?!`, Mistake `?`, Miss, Blunder `??`, Forced. Click any count to jump to those moves. |
 | 🔁 **Synced with chess.com's board** | Stepping through the review moves chess.com's own board and shows the move icon and a best-move arrow on it. Clicking moves on chess.com's board moves the review too. |
 | 📈 **Eval graph** | Click anywhere on it to jump to that moment of the game. |
-| 💡 **Explanations** | "Bd6 is a blunder. Best was Qxd4" plus the engine's best line. |
+| 💡 **Explanations in plain words** | "This permits e5, forking the bishop on d6 and the knight on f6. Qxd4 was the move, winning a pawn." Explains hanging pieces, forks, attacks, mates and missed chances, plus the engine's best line. |
 | ⏭️ **Next mistake** | Jump straight to your next inaccuracy, mistake, miss or blunder. |
 | 🔒 **Private & unlimited** | Stockfish runs on your computer (WebAssembly). No servers, no accounts, no tracking. |
 | ⚡ **Fast** | About 10 seconds per game at the normal setting. Results are cached, so re-opening a game is instant. |

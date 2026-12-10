@@ -226,3 +226,11 @@ html.embed .icon-nav[data-nav="flip"] { display: none; }
   .brand-text { font-size: 16px; }
   .sumgrid { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+/* Move explanation: plain-language sentence with grey chips for moves and pieces. */
+.explain .esub { color: rgba(49, 46, 43, 0.85); font-size: 13.5px; line-height: 1.5; }
+.explain .esub .chip {
+  display: inline-block; padding: 0 5px; margin: 1px 0; border-radius: 4px;
+  background: rgba(49, 46, 43, 0.09); color: #312e2b; font-weight: 600; line-height: 1.45; white-space: nowrap;
+}
+.explain .esub .eline { margin-top: 4px; font-size: 12px; color: rgba(49, 46, 43, 0.55); }

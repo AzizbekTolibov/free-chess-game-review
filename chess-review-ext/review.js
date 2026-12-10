@@ -1,4 +1,5 @@
 import { Chess } from "./lib/chess.js";
+import { explainMove } from "./explain.js";
 
 // ---------- constants ----------
 const CLS = {
@@ -489,15 +490,16 @@ function renderExplain() {
     return;
   }
   let sub = "";
-  if (before.best && !["best", "book", "forced", "brilliant", "great"].includes(cls.k)) {
-    sub = `Best was <b>${esc(uciToSan(mv.before, before.best))}</b>`;
-    const line = pvToSan(mv.before, before.pv, 5);
-    if (line) sub += ` <span style="opacity:.75">(${esc(line)})</span>`;
-  } else if (after.pv && after.pv.length) {
-    sub = `Next best: ${esc(pvToSan(mv.after, after.pv, 4))}`;
+  try {
+    sub = explainMove({ mv, k: cls.k, before, after, ply: k - 1, prev: k > 1 ? S.game.moves[k - 2] : null });
+  } catch (e) {
+    console.warn("explain failed", e);
   }
-  if (after.mate != null && after.mate !== 0) sub += `${sub ? "<br>" : ""}Mate in ${Math.abs(after.mate)} for ${after.mate > 0 ? "White" : "Black"}.`;
-  if (after.mate === 0) sub = "Checkmate.";
+  // Engine line underneath, smaller: for bad moves the better line, otherwise what comes next.
+  let line = "";
+  if (BAD.has(cls.k) && before.best) line = `Best line: ${esc(pvToSan(mv.before, before.pv, 5))}`;
+  else if (after.pv && after.pv.length && after.mate !== 0) line = `Next: ${esc(pvToSan(mv.after, after.pv, 4))}`;
+  if (line) sub += `<div class="eline">${line}</div>`;
   box.innerHTML = `${badge(cls.k)}<div class="etext"><div class="etitle cls" style="--cc:${CLS[cls.k].color}">${esc(mv.san)} ${CLS[cls.k].phrase}</div>
     <div class="esub">${sub}</div></div>${chip(after)}`;
 }

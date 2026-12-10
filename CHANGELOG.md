@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] — 2026-12-10
+### Added
+- **Move explanations in plain words** in the coach bubble, e.g. "This permits a6, attacking the bishop on b5 with a pawn. d5 was the move." Covers hanging pieces, forks, attacks, material lost, forced mates, missed chances, recaptures and development. Moves and pieces are shown as chips; the engine line sits underneath.
+
 ## [1.5.0] — 2026-12-10
 ### Changed
 - Engine upgraded to **Stockfish 19 Lite**, the same engine build chess.com's analysis board uses (was 17.1). The extension is also ~5 MB smaller.

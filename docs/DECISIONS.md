@@ -65,3 +65,8 @@ Rejected: Keeping it in the top bar.
 Decision: Bundle stockfish.js 19.0.1 `lite-single` (reports "Stockfish 19 Lite WASM", same as chess.com's analysis label). Depth presets 12 / 14 (default) / 16. Cache key and depth pref include an engine tag (`sf19`, `fgrDepth19`).
 Why: User asked to match chess.com's engine. Benchmark on the Opera Game (33 positions, MultiPV 2): SF17.1 d16 6.0 s; SF19 d12 1.8 s, d13 3.3 s, d14 9.0 s, d16 ~6× slower than 17.1 d16 in tactical positions (SF19 searches each depth more thoroughly). d14 gives ~10 s full review, similar to before.
 Rejected: SF19 full net (~94 MB, too big/slow to load); keeping depth 16 as normal (~45 s per game); multi-thread build (needs cross-origin isolation headers).
+
+## 2026-12-10 — Rule-based move explanations (explain.js)
+Decision: Generate explanations from the engine's best reply/best move plus chess.js facts (attackers, captures, settled material along the PV, mate scores). Sentence omits the classification word because the title already says it.
+Why: User wanted chessitup-style explanations; rules stay local, instant and never claim something the position doesn't show.
+Rejected: An LLM/API (needs a server and keys, breaks "100% local"); long engine lines only (not understandable for beginners).

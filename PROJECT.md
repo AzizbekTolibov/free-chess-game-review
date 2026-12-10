@@ -12,7 +12,7 @@ panel on the chess.com game page. chess.com's own board is synced with the panel
 reviewed position and shows chess.com's native classification icon and a best-move arrow.
 
 ## Status
-v1.5.0, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.5.0), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
+v1.6.0, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.6.0), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
 depth 14), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
 counts, chess.com-style UI, a "Review" tab next to Moves / Info / Openings (inside Analysis) and a "★ Free Review" button under
 chess.com's Game Review button. Refuses games that are still in progress (fair play).
@@ -43,6 +43,7 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 | `chess-review-ext/content.js` / `content.css` | Runs on chess.com: detects game URL, adds the Review tab + launch button, opens the panel (iframe docked on the sidebar), fetches game data from `/callback/live/game/<id>`, refuses unfinished games, relays sync messages |
 | `chess-review-ext/page-bridge.js` | Runs inside chess.com's page (MAIN world): drives `wc-chess-board`'s `game` API — go to ply, draw effects/arrows, report board moves |
 | `chess-review-ext/review.html/.css/.js` | The review panel UI + engine loop + classification. Embedded mode = `?embed=1` |
+| `chess-review-ext/explain.js` | Plain-language move explanations (forks, attacks, hanging pieces, mates, missed chances) built from the engine line + chess.js board facts |
 | `chess-review-ext/background.js` | Toolbar icon opens `review.html` as a standalone page |
 | `chess-review-ext/lib/` | Stockfish + chess.js + their licenses |
 | `assets/` | Screenshots used by README |
