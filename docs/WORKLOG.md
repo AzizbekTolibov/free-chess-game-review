@@ -54,3 +54,6 @@ Done: removed label shimmer; label inherits chess.com tab text style; fallback g
 
 ## 2026-12-10 — Silent board jumps
 Done: muted multi-move jumps + single final sound; verified with audio counter on chess.com (Start→End 56→1 sound); v1.7.3.
+
+## 2026-12-10 — Eval bar
+Done: eval bar in chess.com eval slot (flip-aware, animates, yields to chess.com own bar); verified live (+0.7, -3.4, flipped); v1.8.0.

@@ -36,6 +36,7 @@ chess.com game page and reviews the whole game right there. It's unlimited, priv
 | 🎯 **Accuracy score** | Accuracy for both players, based on how much winning chance each move gave away. |
 | 🏷️ **Move classifications** | Brilliant `!!`, Great `!`, Best, Excellent, Good, Book, Inaccuracy `?!`, Mistake `?`, Miss, Blunder `??`, Forced. Click any count to jump to those moves. |
 | 🔁 **Synced with chess.com's board** | Stepping through the review moves chess.com's own board and shows the move icon and a best-move arrow on it. Clicking moves on chess.com's board moves the review too. |
+| 📊 **Eval bar** | A chess.com-style white/black bar right beside chess.com's board, moving as you step through the review. |
 | 📈 **Eval graph** | Click anywhere on it to jump to that moment of the game. |
 | 💡 **Explanations in plain words** | "This permits e5, forking the bishop on d6 and the knight on f6. Qxd4 was the move, winning a pawn." Explains hanging pieces, forks, attacks, mates and missed chances, plus the engine's best line. |
 | ⏭️ **Next mistake** | Jump straight to your next inaccuracy, mistake, miss or blunder. |
@@ -125,7 +126,7 @@ Use the **Depth** selector in the panel: 12 (fast), 14 (normal) or 16 (deep).
 
 ## Roadmap
 
-- [ ] Eval bar next to chess.com's board
+- [x] Eval bar next to chess.com's board
 - [ ] "Retry" mode: practise the position before each mistake
 - [ ] Chrome Web Store listing
 - [ ] Firefox support

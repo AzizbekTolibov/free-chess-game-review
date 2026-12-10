@@ -251,7 +251,7 @@
       closeDrawer();
     } else if (msg.type === "fgr-sync") {
       // Panel moved to a position: mirror it on chess.com's board.
-      window.postMessage({ source: "fgr-bridge", type: "sync", ply: msg.ply, marks: msg.marks }, location.origin);
+      window.postMessage({ source: "fgr-bridge", type: "sync", ply: msg.ply, marks: msg.marks, evalBar: msg.evalBar }, location.origin);
     }
   });
 

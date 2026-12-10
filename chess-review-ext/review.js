@@ -430,7 +430,10 @@ function syncChessCom() {
   if (cls) marks.effect = { square: S.game.moves[k - 1].to, type: CLS[cls.k].fx };
   const b = bestArrow(k);
   if (b) marks.arrows.push({ ...b, color: "#81b64c" });
-  parent.postMessage({ type: "fgr-sync", ply: k, marks }, CHESS_ORIGIN);
+  // Eval for chess.com's eval bar: White's win chance + display text (null while still analyzing).
+  const e = S.evals[k];
+  const evalBar = e ? { white: e.mate === 0 ? (e.cp > 0 ? 100 : 0) : winWhite(e.cp), text: /^[01]-[01]$/.test(fmtEval(e)) ? fmtEval(e) : fmtEval(e).replace(/^[+-]/, ""), whiteBetter: e.cp >= 0 } : null;
+  parent.postMessage({ type: "fgr-sync", ply: k, marks, evalBar }, CHESS_ORIGIN);
 }
 
 function renderBoard() {

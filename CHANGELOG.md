@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] — 2026-12-10
+### Added
+- **Eval bar** next to chess.com's board, in the same spot and style as chess.com's own: white/black fill by winning chances, the score on the better side (e.g. 0.7, M3, 1-0), smooth animation as you step through the review, follows board flips. Steps aside if chess.com shows its own bar there.
+
 ## [1.7.3] — 2026-12-10
 ### Fixed
 - Jumping far on chess.com's board (e.g. clicking the start or end of the graph) no longer plays a burst of dozens of move sounds at once. Long jumps are silent and you hear just one sound for the move you land on. Your chess.com sound setting is respected.

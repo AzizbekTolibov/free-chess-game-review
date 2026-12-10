@@ -81,3 +81,8 @@ Update 2026-12-10: palette changed to yellow/gold; active state now more animate
 Decision: page-bridge mutes the board (`setOptions({playSounds:false})`) for jumps >1 move, lands one move short, restores the user's setting after 60 ms and steps the final move (one sound). Removed the DOM move-node click.
 Why: Each moveForward plays a sound (measured: 10 steps = 10 sounds); the old click+step fallback raced and stepped the whole way with sound. Measured after fix: Start→End 1 sound, End→Start 0.
 Rejected: Muting the whole page/audio (affects other chess.com sounds); keeping the DOM click (async → race).
+
+## 2026-12-10 — Eval bar in chess.com's own eval slot
+Decision: Render our bar inside chess.com's existing (empty) `#board-layout-evaluation` slot from page-bridge (MAIN world, so it can read `flipped`). Fill = White win % (same formula as accuracy), number on the better side, as chess.com does.
+Why: User asked for chess.com's eval bar; using chess.com's slot gives exact placement without layout hacks.
+Rejected: Absolutely-positioned overlay next to the board (breaks on resize/layout changes); linear cp scale (win % reads better and matches our graph).

@@ -62,6 +62,33 @@
     if (marks.effect) add({ type: "effect", data: marks.effect });
   }
 
+  // ---- Eval bar in chess.com's own (empty) eval slot left of the board ----
+  // White fills from White's side; the number sits on the side that's better, like chess.com.
+  let lastEval = null;
+  function renderEvalBar(g) {
+    const slot = document.getElementById("board-layout-evaluation");
+    let bar = document.getElementById("fgr-evalbar");
+    const own = slot && slot.querySelector("#evaluation");
+    // No data, no slot, or chess.com is showing its own eval bar there: stay out of the way.
+    if (!active || !lastEval || !slot || (own && own.children.length)) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "fgr-evalbar";
+      bar.title = "Free Game Review evaluation";
+      bar.innerHTML = '<div class="fgr-eb-fill"></div><span class="fgr-eb-text"></span>';
+      slot.appendChild(bar);
+    }
+    const flipped = !!(g && g.getOptions && g.getOptions().flipped);
+    const white = Math.max(0, Math.min(100, lastEval.white));
+    bar.classList.toggle("fgr-eb-flipped", flipped);
+    bar.querySelector(".fgr-eb-fill").style.height = white.toFixed(1) + "%";
+    const txt = bar.querySelector(".fgr-eb-text");
+    txt.textContent = lastEval.text;
+    // White's side is the bottom unless the board is flipped.
+    const textAtBottom = lastEval.whiteBetter !== flipped;
+    txt.className = "fgr-eb-text " + (textAtBottom ? "at-bottom" : "at-top") + (lastEval.whiteBetter ? " on-white" : " on-black");
+  }
+
   window.addEventListener("message", (e) => {
     if (e.source !== window || !e.data || e.data.source !== IN) return;
     const g = game();
@@ -71,11 +98,14 @@
       active = true;
       try { goto(g, msg.ply); } catch { /* board not ready */ }
       lastPly = msg.ply;
+      if (msg.evalBar) lastEval = msg.evalBar;
+      try { renderEvalBar(g); } catch { /* ignore */ }
       // chess.com may redraw its own markings after a move change; draw after it.
       setTimeout(() => { try { draw(g, msg.marks); } catch { /* ignore */ } }, 140);
     } else if (msg.type === "clear") {
       active = false;
-      try { clearMarks(g); } catch { /* ignore */ }
+      lastEval = null;
+      try { clearMarks(g); renderEvalBar(g); } catch { /* ignore */ }
     }
   });
 
@@ -84,6 +114,7 @@
     if (!active || Date.now() < busyUntil || finishTimer) return;
     const g = game();
     if (!g) return;
+    try { renderEvalBar(g); } catch { /* ignore */ } // follows board flips / re-renders
     const p = curPly(g);
     if (p !== lastPly) {
       lastPly = p;
