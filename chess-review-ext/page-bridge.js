@@ -16,15 +16,37 @@
     ourMarks = [];
   }
 
-  function goto(g, ply) {
-    if (curPly(g) === ply) return;
-    if (ply === 0) { g.selectLineStart(); return; }
-    const node = document.querySelector(`[data-node="0-${ply - 1}"]`);
-    if (node) node.click();
-    // Fallback: step there one move at a time.
+  // chess.com plays a move sound for every step, so a long jump (e.g. Start → End from the
+  // graph) used to fire dozens of sounds at once. Long jumps now run with the board's sound
+  // option off, landing one move short; sound is restored to the user's own setting and the
+  // last move is stepped normally, so you hear exactly one (correct) move sound.
+  let mutedByUs = false, userSound = true, finishTimer = null, busyUntil = 0;
+
+  function stepTo(g, ply) {
     for (let guard = 0; curPly(g) !== ply && guard < 1000; guard++) {
       if (curPly(g) < ply) g.moveForward(); else g.moveBackward();
     }
+  }
+
+  function goto(g, ply) {
+    const cur = curPly(g);
+    if (cur === ply && !finishTimer) return;
+    if (finishTimer) { clearTimeout(finishTimer); finishTimer = null; }
+    if (Math.abs(ply - cur) <= 1 && !mutedByUs) { stepTo(g, ply); return; }
+
+    if (!mutedByUs) {
+      userSound = (g.getOptions && g.getOptions().playSounds) !== false;
+      if (userSound) { g.setOptions({ playSounds: false }); mutedByUs = true; }
+    }
+    busyUntil = Date.now() + 400; // don't report the in-between position to the panel
+    if (ply === 0) g.selectLineStart(); else stepTo(g, ply - 1);
+
+    // Sounds fire just after each move, so unmute a moment later, then play the last move.
+    finishTimer = setTimeout(() => {
+      finishTimer = null;
+      if (mutedByUs) { g.setOptions({ playSounds: userSound }); mutedByUs = false; }
+      if (ply > 0) stepTo(g, ply);
+    }, 60);
   }
 
   function draw(g, marks) {
@@ -50,7 +72,7 @@
       try { goto(g, msg.ply); } catch { /* board not ready */ }
       lastPly = msg.ply;
       // chess.com may redraw its own markings after a move change; draw after it.
-      setTimeout(() => { try { draw(g, msg.marks); } catch { /* ignore */ } }, 60);
+      setTimeout(() => { try { draw(g, msg.marks); } catch { /* ignore */ } }, 140);
     } else if (msg.type === "clear") {
       active = false;
       try { clearMarks(g); } catch { /* ignore */ }
@@ -59,7 +81,7 @@
 
   // Report moves made on chess.com's board (clicks, arrow keys) back to the panel.
   setInterval(() => {
-    if (!active) return;
+    if (!active || Date.now() < busyUntil || finishTimer) return;
     const g = game();
     if (!g) return;
     const p = curPly(g);

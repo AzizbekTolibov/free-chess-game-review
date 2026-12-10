@@ -51,3 +51,6 @@ Open: none.
 
 ## 2026-12-10 — Review label = Moves style
 Done: removed label shimmer; label inherits chess.com tab text style; fallback glow yellow; v1.7.2.
+
+## 2026-12-10 — Silent board jumps
+Done: muted multi-move jumps + single final sound; verified with audio counter on chess.com (Start→End 56→1 sound); v1.7.3.

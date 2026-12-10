@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.7.3] — 2026-12-10
+### Fixed
+- Jumping far on chess.com's board (e.g. clicking the start or end of the graph) no longer plays a burst of dozens of move sounds at once. Long jumps are silent and you hear just one sound for the move you land on. Your chess.com sound setting is respected.
+
 ## [1.7.2] — 2026-12-10
 ### Changed
 - The Review tab label uses the same text style as Moves / Info / Openings (shimmer removed); the shader stays behind it.

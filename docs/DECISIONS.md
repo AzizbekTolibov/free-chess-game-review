@@ -76,3 +76,8 @@ Decision: tab-fx.js draws a fragment shader (domain-warped noise aurora in chess
 Why: User wanted the tab to stand out with something animated. Kept cheap: CSS-pixel canvas (~125×56), 30 fps cap, paused off-screen/hidden tab, GL context freed when chess.com re-renders, reduced-motion = still frame, CSS gradient fallback without WebGL.
 Rejected: Full-res DPR canvas (needless GPU cost); CSS-only gradient (not "shader"-level look).
 Update 2026-12-10: palette changed to yellow/gold; active state now more animated (not calmer) per user.
+
+## 2026-12-10 — Silent long jumps on chess.com's board
+Decision: page-bridge mutes the board (`setOptions({playSounds:false})`) for jumps >1 move, lands one move short, restores the user's setting after 60 ms and steps the final move (one sound). Removed the DOM move-node click.
+Why: Each moveForward plays a sound (measured: 10 steps = 10 sounds); the old click+step fallback raced and stepped the whole way with sound. Measured after fix: Start→End 1 sound, End→Start 0.
+Rejected: Muting the whole page/audio (affects other chess.com sounds); keeping the DOM click (async → race).

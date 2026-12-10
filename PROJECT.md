@@ -12,7 +12,7 @@ panel on the chess.com game page. chess.com's own board is synced with the panel
 reviewed position and shows chess.com's native classification icon and a best-move arrow.
 
 ## Status
-v1.7.2, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.7.2), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
+v1.7.3, public at https://github.com/AzizbekTolibov/free-chess-game-review (latest release v1.7.3), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~10 s at
 depth 14), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
 counts, chess.com-style UI, a "Review" tab next to Moves / Info / Openings (inside Analysis) and a "★ Free Review" button under
 chess.com's Game Review button. Refuses games that are still in progress (fair play).
@@ -54,6 +54,7 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 ## Data & integrations
 - `https://www.chess.com/callback/live/game/<id>` (or `/daily/`) — fetched by content.js with the user's session. Returns `game.moveList` (TCN-encoded), `game.pgnHeaders`, `game.isFinished`, `players.top/bottom`.
 - Fair play: if `game.isFinished !== true` the panel shows an error and nothing is analyzed.
+- Long board jumps are silent: page-bridge sets `game.setOptions({playSounds:false})`, steps to one move before the target, restores the user's own setting 60 ms later and steps the last move (exactly one sound).
 - chess.com board API (undocumented): `document.querySelector('wc-chess-board').game` — `selectLineStart()`, `moveForward()/moveBackward()`, `getSelectedNode().ply`, `markings.addOne({type:'effect', data:{square, type}})`, `markings.addOne({type:'arrow', data:{from,to,color}})`, `markings.removeOne(id)`.
 - Effect type names: Brilliant, GreatFind, BestMove, Excellent, Good, Book, Forced, Inaccuracy, Mistake, Miss, Blunder.
 - Cache: `chrome.storage.local` key `fgr:<gameId>:sf19:d<depth>` = per-position evals (engine tag in the key so a new engine never reuses old results; bump `ENGINE_TAG` in review.js when the engine changes). Pref `fgrDepth19`.
