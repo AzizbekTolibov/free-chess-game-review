@@ -82,6 +82,7 @@
     if (label) label.textContent = "Review";
     else t.textContent = "Review";
     t.title = "Free Game Review (Stockfish, runs on your computer)";
+    if (typeof globalThis.fgrAttachTabFx === "function") globalThis.fgrAttachTabFx(t);
     t.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();

@@ -40,3 +40,7 @@ Open: none.
 ## 2026-12-10 — Move explanations
 Done: explain.js (forks, attacks, hanging pieces, material, mates, misses, recaptures); chips in coach bubble; tested on a real 56-ply game; v1.6.0.
 Open: confirm on chess.com after reload.
+
+## 2026-12-10 — Animated Review tab
+Done: tab-fx.js WebGL aurora/sparkle shader + label shimmer; tuned live on chess.com; v1.7.0.
+Open: none.

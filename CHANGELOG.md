@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] — 2026-12-10
+### Added
+- Animated **Review** tab: a small WebGL shader with flowing green/teal aurora, twinkling sparkles, a light sweep and a glowing bottom edge, plus a shimmer on the label. Brighter on hover, calmer while the review is open. Runs at 30 fps, pauses when not visible, and stays still if your system asks for reduced motion.
+
 ## [1.6.0] — 2026-12-10
 ### Added
 - **Move explanations in plain words** in the coach bubble, e.g. "This permits a6, attacking the bishop on b5 with a pawn. d5 was the move." Covers hanging pieces, forks, attacks, material lost, forced mates, missed chances, recaptures and development. Moves and pieces are shown as chips; the engine line sits underneath.

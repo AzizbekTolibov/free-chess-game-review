@@ -70,3 +70,8 @@ Rejected: SF19 full net (~94 MB, too big/slow to load); keeping depth 16 as norm
 Decision: Generate explanations from the engine's best reply/best move plus chess.js facts (attackers, captures, settled material along the PV, mate scores). Sentence omits the classification word because the title already says it.
 Why: User wanted chessitup-style explanations; rules stay local, instant and never claim something the position doesn't show.
 Rejected: An LLM/API (needs a server and keys, breaks "100% local"); long engine lines only (not understandable for beginners).
+
+## 2026-12-10 — Animated Review tab (WebGL shader)
+Decision: tab-fx.js draws a fragment shader (domain-warped noise aurora in chess.com green/teal, sparkles, sweep, bottom glow) on a canvas inside our cloned tab; CSS shimmer on the label.
+Why: User wanted the tab to stand out with something animated. Kept cheap: CSS-pixel canvas (~125×56), 30 fps cap, paused off-screen/hidden tab, GL context freed when chess.com re-renders, reduced-motion = still frame, CSS gradient fallback without WebGL.
+Rejected: Full-res DPR canvas (needless GPU cost); CSS-only gradient (not "shader"-level look).
