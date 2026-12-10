@@ -69,3 +69,6 @@ Done: speaker toggle, local TTS, SAN-to-words, talking beak; v1.10.0.
 
 ## 2026-12-11 — Voice removed
 Done: Kokoro benchmarked and rejected (too slow on CPU, 326 MB for GPU); removed v1.10.0 voice; v1.11.0.
+
+## 2026-12-11 — Animated owl
+Done: user generated 7 owl mood clips in ElevenLabs (green screen); keyed to transparent animated WebP, wired into setOwl, tested all moods in the panel; v1.12.0.

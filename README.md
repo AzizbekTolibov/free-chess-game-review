@@ -43,7 +43,7 @@ chess.com game page and reviews the whole game right there. It's unlimited, priv
 | ⏭️ **Next mistake** | Jump straight to your next inaccuracy, mistake, miss or blunder. |
 | 🔒 **Private & unlimited** | Stockfish runs on your computer (WebAssembly). No servers, no accounts, no tracking. |
 | ⚡ **Fast** | A few seconds per game: several Stockfish copies analyse different moves at the same time. Results are cached, so re-opening a game is instant. |
-| 🦉 **Owl coach** | A friendly owl in the coach bubble reacts to every move (happy, sparkly, worried, shocked) and greets you with a game summary: your accuracy, your best moment and the turning point. |
+| 🦉 **Owl coach** | An animated owl next to the coach bubble reacts to every move (happy, sparkly, worried, shocked) and greets you with a game summary: your accuracy, your best moment and the turning point. |
 | 🔇 **Quiet jumps** | Jumping far through the game (start/end, the graph) plays one move sound, not dozens. |
 | 📋 **Any PGN** | Click the toolbar icon to review any game by pasting its PGN (Lichess, OTB, books). |
 

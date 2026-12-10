@@ -3,6 +3,10 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] — 2026-12-11
+### Changed
+- **New animated owl**: the simple drawn owl is replaced by a hand-animated cartoon owl with round glasses. Each mood (thinking, idle, happy, wow, puzzled, worried, shocked) is its own short looping animation with a transparent background, made from AI-generated clips. All 7 are bundled in the extension (about 2 MB), so nothing loads from the internet. With reduced motion on, the owl stays still.
+
 ## [1.11.0] — 2026-12-11
 ### Removed
 - The owl voice. Browser voices sounded robotic, and a natural AI voice would need either a paid server or a very large download. The owl keeps its faces and summary greeting.

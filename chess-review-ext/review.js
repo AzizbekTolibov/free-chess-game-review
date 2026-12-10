@@ -498,10 +498,18 @@ const MOOD = {
   brilliant: "wow", great: "wow", best: "happy", excellent: "happy", good: "idle", book: "idle", forced: "idle",
   inaccuracy: "hmm", mistake: "worried", miss: "worried", blunder: "shocked",
 };
+// Each mood is a short looping animated WebP (owl/<mood>.webp, transparent).
+// With reduced motion the owl shows one still frame instead.
+const OWL_STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const OWL_MOODS = ["think", "idle", "happy", "wow", "hmm", "worried", "shocked"];
+if (OWL_STILL) { const i = document.querySelector("#owl img"); if (i) i.src = "owl/still.png"; }
+if (!OWL_STILL) OWL_MOODS.forEach((m) => { new Image().src = `owl/${m}.webp`; }); // preload so swaps are instant
 function setOwl(mood) {
   const owl = $("#owl");
   if (!owl || owl.dataset.mood === mood) return;
   owl.dataset.mood = mood;
+  const img = owl.querySelector("img");
+  if (img) img.src = OWL_STILL ? "owl/still.png" : `owl/${mood}.webp`;
   owl.classList.remove("bob");
   void owl.offsetWidth; // restart the hop animation
   owl.classList.add("bob");

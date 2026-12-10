@@ -119,42 +119,11 @@ html.embed .shell { border-radius: 5px; overflow: hidden; }
 /* owl coach mascot */
 .coach-row { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 14px; }
 .coach-row .coach { flex: 1; min-width: 0; margin: 0; }
-.owl { flex: none; width: 58px; height: 66px; margin-top: 2px; }
-.owl svg { display: block; overflow: visible; }
-.owl .o-body { transform-box: view-box; transform-origin: 32px 70px; }
-.owl .o-eyes { transform-box: fill-box; transform-origin: center; animation: owl-blink 4.5s infinite; }
-.owl .o-pupils { transition: transform 0.25s ease; }
-.owl .o-happy, .owl .o-brows, .owl .o-mouth, .owl .o-spark { opacity: 0; transition: opacity 0.2s; }
-.owl .o-wing { transform-box: fill-box; }
-.owl .o-wing-l { transform-origin: top right; }
-.owl .o-wing-r { transform-origin: top left; }
-.owl.bob .o-body { animation: owl-hop 0.45s ease; }
-@keyframes owl-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.owl { flex: none; width: 90px; height: 78px; margin: -6px -10px 0 -14px; }
+.owl img { display: block; width: 90px; height: 78px; transform-origin: 50% 100%; }
+.owl.bob img { animation: owl-hop 0.45s ease; }
 @keyframes owl-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-5px) scale(1.03); } 100% { transform: translateY(0); } }
-@keyframes owl-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes owl-flap-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(28deg); } }
-@keyframes owl-flap-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
-@keyframes owl-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
-/* moods */
-.owl[data-mood="think"] .o-body { animation: owl-sway 1.6s ease-in-out infinite; }
-.owl[data-mood="think"] .o-pupils { transform: translate(2px, -2.5px); }
-.owl[data-mood="happy"] .o-eyes, .owl[data-mood="wow"] .o-eyes { opacity: 0; }
-.owl[data-mood="happy"] .o-happy, .owl[data-mood="wow"] .o-happy { opacity: 1; }
-.owl[data-mood="wow"] .o-spark { opacity: 1; }
-.owl[data-mood="wow"] .o-spark path { transform-box: fill-box; transform-origin: center; animation: owl-twinkle 1.2s ease-in-out infinite; }
-.owl[data-mood="wow"] .o-spark path + path { animation-delay: 0.5s; }
-.owl[data-mood="wow"] .o-wing-l { animation: owl-flap-l 0.5s ease-in-out 3; }
-.owl[data-mood="wow"] .o-wing-r { animation: owl-flap-r 0.5s ease-in-out 3; }
-.owl[data-mood="hmm"] .o-pupils { transform: translate(-2.5px, 1px); }
-.owl[data-mood="hmm"] .o-brows { opacity: 1; d: path("M14 16 L28 15 M50 12 L36 15.5"); }
-.owl[data-mood="worried"] .o-brows { opacity: 1; d: path("M14 17 L28 12.5 M50 17 L36 12.5"); }
-.owl[data-mood="worried"] .o-pupils { transform: translateY(2px); }
-.owl[data-mood="shocked"] .o-brows { opacity: 1; d: path("M15 11 Q21 7 28 11 M49 11 Q43 7 36 11"); }
-.owl .o-pupils circle { transform-box: fill-box; transform-origin: center; transition: transform 0.25s ease; }
-.owl[data-mood="shocked"] .o-pupils circle { transform: scale(0.55); }
-.owl[data-mood="shocked"] .o-mouth { opacity: 1; }
-.owl[data-mood="shocked"] .o-beak { transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) { .owl *, .owl .o-body { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .owl.bob img { animation: none; } }
 .coach.analyzing .explain { display: none; }
 .progress-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
 .progress-label #progress-pct { color: rgba(49, 46, 43, 0.6); font-weight: 600; }

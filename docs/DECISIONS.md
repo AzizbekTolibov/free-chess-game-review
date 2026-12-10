@@ -108,3 +108,8 @@ Why: No audio files or servers; online "Google" voices would send the spoken tex
 ## 2026-12-11 — Owl voice removed
 Decision: Remove the voice entirely (no speaker button).
 Why: Browser on-device voices sound robotic. Kokoro (on-device neural TTS) was benchmarked: the 88 MB q8 model runs 2.6x slower than real time on CPU in the panel; real-time quality needs the 326 MB fp32 model on WebGPU inside a cross-origin-isolated offscreen page. A cloud TTS (what chessrank.org uses via its own /api/coach-voice) needs a paid server and breaks the 100%-local promise. User decided: no voice.
+
+## 2026-12-11 — Animated owl from AI video (v1.12.0)
+Decision: Replace the SVG owl with 7 looping clips generated in ElevenLabs (image-to-video on a #00FF00 green screen), chroma-keyed locally into transparent animated WebP (180x156 = 2x display, 12 fps, ~270 KB each, ~2 MB total) and bundled in the extension.
+Why: The user wanted a much nicer mascot. Animated WebP plays in an <img> with real transparency, needs no video element or JS player, and stays local. Shown slightly larger (90x78) because the clips include wing room for the "wow" flap.
+Rejected: transparent WebM (no ffmpeg on the PC; WebP gave clean edges and similar size); loading clips from a server (breaks the 100%-local promise); committing the 25 MB raw clips (kept locally in `owl-mascot/`, gitignored).
