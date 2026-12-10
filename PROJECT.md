@@ -12,7 +12,7 @@ panel on the chess.com game page. chess.com's own board is synced with the panel
 reviewed position and shows chess.com's native classification icon and a best-move arrow.
 
 ## Status
-v1.3.0, usable, last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~15 s at
+v1.3.0, public at https://github.com/AzizbekTolibov/free-chess-game-review (release v1.3.0), last updated 2026-12-10. Works: loading finished games from chess.com, analysis (~15 s at
 depth 16), classification, accuracy, eval graph, move list, PGN paste page, two-way board sync, clickable
 counts, chess.com-style UI, a "Review" tab in chess.com's sidebar tab bar and a "★ Free Review" button under
 chess.com's Game Review button. Refuses games that are still in progress (fair play).
@@ -77,11 +77,19 @@ chess.com's Game Review button. Refuses games that are still in progress (fair p
 - The coach bubble's height changes with text length, so the content below shifts slightly between moves.
 
 ## Next steps
-1. Optional: eval bar next to chess.com's board.
-2. Optional: "Retry" mode — practice the position before a mistake.
-3. Small polish: "New PGN" button on the standalone page; fixed coach bubble height.
+1. Chrome Web Store listing (needs a developer account + store screenshots).
+2. Optional: eval bar next to chess.com's board.
+3. Optional: "Retry" mode — practice the position before a mistake.
+4. Small polish: "New PGN" button on the standalone page; fixed coach bubble height.
 
 ## Test payload (Morphy vs Duke Karl / Count Isouard, Paris 1858 — "The Opera Game", public domain)
 ```js
 window.__fgrLoad({id:"opera-1858",moveList:"mC0KgvZRlB6EBKEvdvRKfA!Tvr70bsYQcMXHsHQHAH5Zec47dZ7Zhd0SHZTZr5Z5d7",headers:{White:"Paul Morphy",Black:"Duke Karl / Count Isouard",Result:"1-0"},initialFen:null,orientation:"w"})
 ```
+
+## Releasing a new version
+1. Bump `version` in `chess-review-ext/manifest.json` and add a CHANGELOG entry.
+2. Commit and push to `main`.
+3. Build the zip with git (forward-slash paths; don't use PowerShell Compress-Archive):
+   `git archive --format=zip -o dist/free-game-review-vX.Y.Z.zip HEAD:chess-review-ext`
+4. `gh release create vX.Y.Z dist/free-game-review-vX.Y.Z.zip --title "vX.Y.Z — …" --notes-file notes.md`

@@ -23,3 +23,8 @@ Team: Boss only.
 Done: Dumped evals for the test game; found missed punishments counted as blunders. Refined Miss rule (opponent erred ≥10%, mover ≥60%, no worse than before their error −15%). White blunders 5→2, misses 1→4; Black keeps 3 real blunders. Added `window.__fgrState()` debug hook.
 Team: Boss only.
 Open: check labels on a few more games.
+
+## 2026-12-10 — Public GitHub release
+Done: Fair-play guard (finished games only); scrubbed personal data; GPL-3.0; README/PRIVACY/CHANGELOG/CONTRIBUTING/SECURITY/issue forms/llms.txt; screenshots with the public-domain Opera Game; public repo AzizbekTolibov/free-chess-game-review with 20 topics; release v1.3.0 with install zip (rebuilt via git archive for cross-platform paths).
+Team: Boss only.
+Open: Chrome Web Store listing.
