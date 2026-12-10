@@ -63,3 +63,6 @@ Done: hero screenshot of the extension on chess.com (anonymised), landing page d
 
 ## 2026-12-11 — Speed + owl coach
 Done: parallel engine pool (3x faster), owl mascot with 7 moods and summary greeting; v1.9.0.
+
+## 2026-12-11 — Owl voice
+Done: speaker toggle, local TTS, SAN-to-words, talking beak; v1.10.0.

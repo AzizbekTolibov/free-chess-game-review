@@ -66,6 +66,10 @@ html.embed .shell { border-radius: 5px; overflow: hidden; }
   display: inline-flex; align-items: center; justify-content: center; padding: 0;
 }
 .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+#voice .v-on { display: none; }
+#voice[aria-pressed="true"] { color: var(--green); }
+#voice[aria-pressed="true"] .v-on { display: inline; }
+#voice[aria-pressed="true"] .v-off { display: none; }
 
 #app { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 12px 12px 0; }
 #review { display: flex; flex-direction: column; min-height: 100%; }
@@ -154,6 +158,10 @@ html.embed .shell { border-radius: 5px; overflow: hidden; }
 .owl[data-mood="shocked"] .o-pupils circle { transform: scale(0.55); }
 .owl[data-mood="shocked"] .o-mouth { opacity: 1; }
 .owl[data-mood="shocked"] .o-beak { transform: translateY(-2px); }
+/* talking: beak opens and closes */
+@keyframes owl-talk { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
+.owl.talking .o-mouth { opacity: 1; transform-box: fill-box; transform-origin: top; animation: owl-talk 0.16s ease-in-out infinite alternate; }
+.owl.talking .o-beak { transform: translateY(-1.5px); }
 @media (prefers-reduced-motion: reduce) { .owl *, .owl .o-body { animation: none !important; } }
 .coach.analyzing .explain { display: none; }
 .progress-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }

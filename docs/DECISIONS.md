@@ -100,3 +100,7 @@ Trade-off: no shared hash between consecutive positions, so evals (and accuracy)
 ## 2026-12-11 — Owl coach mascot
 Decision: An original owl-with-glasses mascot (user's pick over pawn/knight), inline SVG with CSS-driven moods, plus a summary greeting.
 Why: Adds personality like chessrank's king coach while staying clearly different; inline SVG = no extra files, crisp at any size.
+
+## 2026-12-11 — Owl voice via on-device speech only
+Decision: Use Chrome's speechSynthesis with `localService` voices only; off by default, toggled by a speaker button.
+Why: No audio files or servers; online "Google" voices would send the spoken text to Google and break the 100%-local promise. Off by default because talking unexpectedly is annoying, and Chrome needs a click in the panel before it allows speech anyway.

@@ -11,7 +11,7 @@ Free Game Review for Chess.com is built to be private by design.
 - **chess.com's board on the game page**, to show the reviewed position, move icons and best-move arrows.
 
 ## What it stores
-- Engine evaluations of games you reviewed, and your preferred analysis depth, in your browser's
+- Engine evaluations of games you reviewed, your preferred analysis depth and whether the owl voice is on, in your browser's
   local extension storage (`chrome.storage.local`). This makes re-opening a review instant.
   Removing the extension deletes this data.
 
@@ -20,6 +20,7 @@ Free Game Review for Chess.com is built to be private by design.
 - No analytics, tracking, advertising, cookies or third-party services.
 - It does not read your chess.com password, messages, payment details or anything outside game pages.
 - It does not analyze games that are still in progress.
+- The optional owl voice (off by default) uses only text-to-speech voices installed on your computer. It never uses online voices, so nothing it reads aloud leaves your device.
 
 ## Permissions
 | Permission | Why |
